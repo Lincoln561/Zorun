@@ -299,7 +299,9 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
  width:auto;padding:0 15px;color:#10251b;background:var(--green);
  border:0;font-size:12px;font-weight:bold;
 }
-.browser-frame{width:100%;height:70vh;border:0;background:#fff}
+.browser-viewport{position:relative;width:100%;height:70vh;background:#111;overflow:hidden}
+.browser-frame{width:100%;height:100%;border:0;background:#fff}
+#sj-browser-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
 .browser-message{padding:12px 17px;color:var(--muted);font-size:11px;border-top:1px solid var(--border)}
 /* Music app */
 .music-app{display:grid;grid-template-columns:220px 1fr 240px;gap:0;height:calc(100vh - 140px);min-height:520px;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:rgba(10,16,13,.95)}
@@ -563,8 +565,10 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
     <button type="submit">Go</button>
    </form>
   </div>
-  <iframe class="browser-frame" id="browser-frame" src="about:blank" title="Browser window"></iframe>
-  <div class="browser-message">Some websites block being displayed inside another website. If one does not load, open it in a new tab.</div>
+  <div class="browser-viewport" id="browser-viewport">
+   <iframe class="browser-frame" id="browser-frame" src="about:blank" title="Browser window"></iframe>
+  </div>
+  <div class="browser-message">Sites load through your proxy when available. If something fails, try a different URL.</div>
  </div>
 </section>
 
@@ -1067,18 +1071,61 @@ function searchUrl(value){
 }
 document.getElementById("main-search").addEventListener("submit",e=>{
  e.preventDefault();
- const url=searchUrl(document.getElementById("main-input").value);
- if(url)window.open(url,"_blank","noopener");
+ const q=document.getElementById("main-input").value;
+ if(!q.trim())return;
+ showPage("browser");
+ browserGo(q);
 });
-function browserGo(value,add=true){
+let browserSjFrame=null;
+let browserSjApi=null;
+
+async function browserGo(value,add=true){
  const url=searchUrl(value);
  if(!url)return;
  document.getElementById("browser-address").value=url;
- document.getElementById("browser-frame").src=url;
  if(add){
   browserHistory=browserHistory.slice(0,browserIndex+1);
   browserHistory.push(url);browserIndex++;
  }
+
+ const frame=document.getElementById("browser-frame");
+ const viewport=document.getElementById("browser-viewport");
+ const useProxy=await initScramjet();
+
+ if(useProxy&&sjController){
+  try{
+   if(bareConnection){
+    const wispUrl=(location.protocol==="https:"?"wss":"ws")+"://"+location.host+"/wisp/";
+    if((await bareConnection.getTransport())!=="/libcurl/index.mjs"){
+     await bareConnection.setTransport("/libcurl/index.mjs",[{websocket:wispUrl}]);
+    }
+   }
+   frame.style.display="none";
+   if(browserSjFrame){
+    try{browserSjFrame.remove()}catch(e){}
+    browserSjFrame=null;
+    browserSjApi=null;
+   }
+   document.querySelectorAll("#sj-browser-frame").forEach(el=>el.remove());
+   const sj=sjController.createFrame();
+   sj.frame.id="sj-browser-frame";
+   viewport.appendChild(sj.frame);
+   browserSjFrame=sj.frame;
+   browserSjApi=sj;
+   sj.go(url);
+   return;
+  }catch(err){
+   console.warn("Browser proxy failed",err);
+  }
+ }
+
+ frame.style.display="block";
+ if(browserSjFrame){
+  try{browserSjFrame.remove()}catch(e){}
+  browserSjFrame=null;
+  browserSjApi=null;
+ }
+ frame.src=url;
 }
 document.getElementById("browser-form").addEventListener("submit",e=>{
  e.preventDefault();browserGo(document.getElementById("browser-address").value);
@@ -1090,7 +1137,12 @@ function browserForward(){
  if(browserIndex<browserHistory.length-1){browserIndex++;browserGo(browserHistory[browserIndex],false)}
 }
 function browserReload(){
- const f=document.getElementById("browser-frame");f.src=f.src;
+ const addr=document.getElementById("browser-address").value;
+ if(addr)browserGo(addr,false);
+ else{
+  const f=document.getElementById("browser-frame");
+  if(f.style.display!=="none")f.src=f.src;
+ }
 }
 
 function updateClock(){
