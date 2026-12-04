@@ -1,66 +1,1301 @@
-<!doctype html>
-<html>
-	<head>
-		<meta charset="utf-8" />
-		<meta
-			name="viewport"
-			content="width=device-width, initial-scale=1.0, shrink-to-fit=no"
-		/>
-		<title>Scramjet</title>
 
-		<link rel="shortcut icon" content="favicon.webp" />
-	
-		<script src="/scram/scramjet.all.js"></script>
-		<script src="/baremux/index.js"></script>
-		
-		<link rel="stylesheet" href="index.css" />
-		<script src="register-sw.js" defer></script>
-		<script src="search.js" defer></script>
-		<script src="index.js" defer></script>
-	</head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zorun</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --green:#9be6c0;
+ --bg:#0b100e;
+ --panel:rgba(16,29,23,.88);
+ --border:rgba(190,231,208,.13);
+ --muted:#9aafa3;
+}
+body{
+ font-family:Inter,Arial,sans-serif;
+ background:var(--bg);
+ color:#f2f7f3;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+.background{
+ position:fixed;inset:0;z-index:-2;
+ background:
+ linear-gradient(120deg,rgba(5,12,8,.91),rgba(7,17,12,.78)),
+ url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2400&q=90") center/cover;
+}
+button,input{font:inherit}
+button{cursor:pointer;color:inherit}
+.sidebar{
+ position:fixed;left:14px;top:50%;transform:translateY(-50%);
+ width:52px;
+ background:rgba(10,16,13,.92);
+ border:1px solid rgba(255,255,255,.06);
+ border-radius:18px;
+ display:flex;flex-direction:column;align-items:center;
+ padding:12px 0;gap:2px;z-index:30;
+ backdrop-filter:blur(20px);
+ box-shadow:0 8px 32px rgba(0,0,0,.35);
+}
+.brand-icon{
+ width:36px;height:36px;border-radius:11px;
+ background:transparent;color:var(--green);
+ display:grid;place-items:center;font-size:15px;font-weight:800;
+ margin-bottom:8px;letter-spacing:-.5px;
+}
+.nav-button{
+ width:40px;height:40px;border:0;border-radius:12px;
+ background:transparent;color:#7a8f80;font-size:18px;
+ transition:.18s;display:grid;place-items:center;
+}
+.nav-button:hover{
+ background:rgba(155,230,192,.08);color:#c5d9cc;
+}
+.nav-button.active{
+ background:rgba(155,230,192,.14);color:var(--green);
+}
+.sidebar-bottom{margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.06);width:100%;display:flex;justify-content:center}
+main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
+.topbar{
+ height:58px;display:flex;align-items:center;
+ justify-content:space-between;margin-bottom:35px;
+}
+.wordmark{font-size:23px;font-weight:800;letter-spacing:-1px}
+.wordmark span{color:var(--green)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.status{
+ border:1px solid var(--border);border-radius:30px;
+ padding:9px 14px;color:#b8d5c5;font-size:12px;
+ background:rgba(9,21,14,.65);
+}
+.status i{display:inline-block;width:7px;height:7px;
+ background:var(--green);border-radius:50%;margin-right:7px}
+.icon-btn{
+ width:40px;height:40px;border-radius:13px;
+ border:1px solid var(--border);background:var(--panel);
+}
+.page{display:none;animation:appear .25s ease}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.hero{
+ min-height:370px;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;text-align:center;
+ padding:40px 15px;
+}
+.hero-tag{
+ border:1px solid rgba(155,230,192,.2);
+ color:var(--green);background:rgba(155,230,192,.07);
+ padding:8px 13px;border-radius:30px;font-size:11px;
+ letter-spacing:1.5px;margin-bottom:24px;
+}
+.hero h1{font-size:clamp(52px,8vw,82px);letter-spacing:-5px}
+.hero h1 span{color:var(--green)}
+.hero p{color:#b1c2b7;margin:13px 0 28px;font-size:14px}
+.search-wrap{
+ width:min(620px,100%);height:61px;display:flex;align-items:center;
+ background:rgba(10,23,16,.88);border:1px solid rgba(155,230,192,.25);
+ border-radius:17px;padding:6px 7px 6px 18px;
+ box-shadow:0 15px 60px #0005;backdrop-filter:blur(20px);
+}
+.search-wrap:focus-within{border-color:var(--green)}
+.search-wrap .glass{font-size:21px;color:var(--green);margin-right:12px}
+.search-wrap input{
+ flex:1;min-width:0;background:transparent;border:0;outline:0;
+ color:white;font-size:14px;
+}
+.search-wrap button{
+ height:46px;padding:0 19px;border:0;border-radius:12px;
+ background:var(--green);color:#10251b;font-weight:700;
+}
+.quick-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.quick-links button{
+ padding:10px 15px;border:1px solid var(--border);
+ background:rgba(10,23,16,.72);border-radius:12px;
+ color:#d5e3da;font-size:12px;transition:.2s;
+}
+.quick-links button:hover{border-color:var(--green);color:var(--green)}
+.section{max-width:1200px;margin:0 auto 35px}
+.section-heading{
+ display:flex;justify-content:space-between;align-items:center;
+ margin-bottom:16px;gap:10px;
+}
+.section-heading h2{font-size:19px}
+.section-heading p{font-size:12px;color:var(--muted);margin-top:5px}
+.text-button{background:none;border:0;color:var(--green);font-size:12px}
+.widgets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.widget{
+ padding:20px;border:1px solid var(--border);
+ border-radius:17px;background:var(--panel);backdrop-filter:blur(18px);
+}
+.widget-label{font-size:11px;color:var(--muted);margin-bottom:15px}
+.widget-value{font-size:27px;font-weight:700}
+.widget-subtitle{font-size:12px;color:#a9bdb0;margin-top:8px}
+.home-games{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.mini-game{
+ padding:17px;border:1px solid var(--border);
+ border-radius:15px;background:var(--panel);cursor:pointer;
+ transition:.2s;
+}
+.mini-game:hover{transform:translateY(-3px);border-color:#9be6c066}
+.mini-game span{font-size:25px}
+.mini-game h3{font-size:13px;margin-top:10px}
+.page-heading{margin:10px 0 25px}
+.page-heading h1{font-size:34px;letter-spacing:-1px}
+.page-heading p{color:var(--muted);font-size:13px;margin-top:8px}
+.toolbar{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.game-search,.browser-input{
+ flex:1;min-width:180px;padding:14px 17px;
+ border:1px solid var(--border);border-radius:13px;
+ background:rgba(8,20,13,.85);outline:none;color:white;
+}
+.game-search:focus,.browser-input:focus{border-color:var(--green)}
+.filter-button{
+ padding:12px 17px;border-radius:12px;
+ border:1px solid var(--border);background:var(--panel);
+ color:#c8d9ce;font-size:12px;
+}
+.filter-button.active{background:rgba(155,230,192,.14);color:var(--green);border-color:#9be6c066}
+.games-grid{
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+ gap:15px;
+}
+.game-card{
+ overflow:hidden;border:1px solid var(--border);
+ background:rgba(12,25,17,.91);border-radius:16px;
+ transition:.2s;min-width:0;
+}
+.game-card:hover{transform:translateY(-4px);border-color:#9be6c077}
+.game-image{
+ height:130px;display:grid;place-items:center;
+ background:radial-gradient(circle at 50% 30%,#3d6b4f 0%,#1a2f22 70%,#122018 100%);
+ position:relative;overflow:hidden;
+}
+.game-image img{
+ width:72px;height:72px;object-fit:contain;
+ border-radius:16px;
+ filter:drop-shadow(0 6px 16px rgba(0,0,0,.35));
+}
+.game-image .emoji-fallback{
+ font-size:52px;line-height:1;
+ filter:drop-shadow(0 6px 16px rgba(0,0,0,.3));
+}
+.favorite{
+ position:absolute;top:10px;right:10px;
+ border:1px solid #ffffff20;background:#07120bbd;
+ width:31px;height:31px;border-radius:10px;color:#c5d6ca;
+}
+.favorite.saved{color:var(--green)}
+.game-info{padding:14px}
+.game-info h3{font-size:14px;margin-bottom:7px}
+.game-info p{font-size:11px;color:var(--muted);min-height:30px;line-height:1.5}
+.play-button{
+ margin-top:13px;width:100%;padding:10px;border:1px solid #9be6c033;
+ background:rgba(155,230,192,.1);border-radius:10px;
+ color:var(--green);font-size:12px;
+}
+.play-button:hover{background:rgba(155,230,192,.2)}
+#player{
+ display:none;
+ position:fixed;inset:0;z-index:100;
+ background:#0a0a0a;
+ flex-direction:column;
+}
+#player.active{display:flex}
+.player-topbar{
+ height:48px;min-height:48px;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 14px;background:#111;border-bottom:1px solid #222;
+}
+.player-left{display:flex;align-items:center;gap:12px}
+.player-back{
+ width:34px;height:34px;border:0;border-radius:10px;
+ background:transparent;color:#eee;font-size:20px;
+ display:grid;place-items:center;
+}
+.player-back:hover{background:#222}
+.player-topbar h2{
+ font-size:15px;font-weight:600;color:#f0f0f0;
+ letter-spacing:-.2px;margin:0;
+}
+.player-right{display:flex;align-items:center;gap:6px}
+.player-action{
+ width:34px;height:34px;border:0;border-radius:10px;
+ background:transparent;color:#ccc;font-size:16px;
+ display:grid;place-items:center;
+}
+.player-action:hover{background:#222;color:#fff}
+.player-stage{
+ flex:1;position:relative;background:#000;
+ display:flex;align-items:stretch;
+}
+#game-frame{
+ width:100%;height:100%;border:0;background:#000;
+}
+.game-loader{
+ position:absolute;inset:0;z-index:20;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ background:rgba(8,12,10,.94);
+ backdrop-filter:blur(16px);transition:opacity .35s ease;
+}
+.game-loader.hidden{opacity:0;pointer-events:none}
+.loader-icon{
+ width:92px;height:92px;border-radius:22px;
+ background:linear-gradient(145deg,#2a4a35,#1a3025);
+ display:grid;place-items:center;font-size:48px;
+ box-shadow:0 12px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);
+ margin-bottom:18px;
+}
+.loader-title{
+ font-size:22px;font-weight:700;letter-spacing:-.5px;
+ margin-bottom:22px;color:#f2f7f3;
+}
+.loader-bar-wrap{
+ width:220px;height:5px;background:rgba(255,255,255,.12);
+ border-radius:10px;overflow:hidden;margin-bottom:14px;
+}
+.loader-bar{
+ height:100%;width:0%;background:linear-gradient(90deg,#e74c3c,#ff6b5a);
+ border-radius:10px;transition:width .15s linear;
+}
+.loader-text{font-size:13px;color:#c5d6ca;margin-bottom:4px}
+.loader-sub{font-size:11px;color:var(--muted)}
+.game-fallback{
+ position:absolute;inset:0;z-index:25;
+ display:none;flex-direction:column;align-items:center;justify-content:center;
+ background:#0d1210;text-align:center;padding:30px;
+}
+.game-fallback.show{display:flex}
+.fallback-icon{font-size:48px;margin-bottom:16px}
+.fallback-title{font-size:20px;font-weight:700;margin-bottom:8px}
+.fallback-desc{font-size:13px;color:var(--muted);max-width:320px;line-height:1.5;margin-bottom:22px}
+.fallback-btn{
+ padding:12px 22px;border:0;border-radius:12px;
+ background:var(--green);color:#10251b;font-weight:700;font-size:14px;
+}
+.fallback-btn:hover{filter:brightness(1.08)}
+.fallback-secondary{
+ margin-top:12px;background:none;border:0;color:var(--muted);font-size:12px;
+}
+.browser-box{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:18px;overflow:hidden;
+}
+.browser-toolbar{
+ display:flex;gap:8px;align-items:center;padding:12px;
+ border-bottom:1px solid var(--border);
+}
+.browser-toolbar button{
+ width:37px;height:37px;border:1px solid var(--border);
+ border-radius:10px;background:#1b2b21;
+}
+.browser-toolbar form{display:flex;flex:1;gap:8px;min-width:0}
+.browser-toolbar input{min-width:0}
+.browser-toolbar form button{
+ width:auto;padding:0 15px;color:#10251b;background:var(--green);
+ border:0;font-size:12px;font-weight:bold;
+}
+.browser-frame{width:100%;height:70vh;border:0;background:#fff}
+.browser-message{padding:12px 17px;color:var(--muted);font-size:11px;border-top:1px solid var(--border)}
+/* Music app */
+.music-app{display:grid;grid-template-columns:220px 1fr 240px;gap:0;height:calc(100vh - 140px);min-height:520px;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:rgba(10,16,13,.95)}
+.music-sidebar{background:rgba(6,12,9,.95);border-right:1px solid var(--border);padding:16px 12px;overflow-y:auto}
+.music-lib-title{font-size:14px;font-weight:700;color:#e8f0ea;margin-bottom:12px;padding:0 6px}
+.music-lib-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;padding:0 4px}
+.music-chip{padding:6px 12px;border-radius:20px;border:0;background:#1a2a20;color:#b8c9be;font-size:11px;font-weight:600}
+.music-chip.active,.music-chip:hover{background:rgba(155,230,192,.18);color:var(--green)}
+.music-lib-list{display:flex;flex-direction:column;gap:4px}
+.music-lib-item{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;cursor:pointer;transition:.15s}
+.music-lib-item:hover{background:rgba(155,230,192,.08)}
+.music-lib-item img,.music-lib-icon{width:40px;height:40px;border-radius:6px;object-fit:cover;background:#1a2a20;display:grid;place-items:center;font-size:18px;flex-shrink:0}
+.music-lib-item .lib-name{font-size:12px;font-weight:600;color:#e4efe8}
+.music-lib-item .lib-meta{font-size:10px;color:var(--muted)}
+.music-main{padding:16px 20px;overflow-y:auto}
+.music-topbar{margin-bottom:14px}
+.music-search-wrap{display:flex;align-items:center;gap:10px;background:#1a2a20;border:1px solid var(--border);border-radius:24px;padding:10px 16px;max-width:360px}
+.music-search-wrap span{color:var(--muted);font-size:14px}
+.music-search-wrap input{flex:1;background:transparent;border:0;outline:0;color:#e4efe8;font-size:13px}
+.music-filters{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.music-section{margin-bottom:28px}
+.music-section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.music-section-head h2{font-size:17px;font-weight:700;color:#eef6f0}
+.music-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+.music-card{cursor:pointer;transition:.18s;border-radius:10px;padding:10px;background:transparent}
+.music-card:hover{background:rgba(155,230,192,.06);transform:translateY(-2px)}
+.music-card-art{width:100%;aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,#1a3023,#0e1c14);display:grid;place-items:center;font-size:36px;margin-bottom:10px;overflow:hidden;position:relative}
+.music-card-art img{width:100%;height:100%;object-fit:cover}
+.music-card-play{position:absolute;right:8px;bottom:8px;width:36px;height:36px;border-radius:50%;background:var(--green);color:#10251b;border:0;font-size:14px;display:grid;place-items:center;opacity:0;transform:translateY(6px);transition:.18s;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.music-card:hover .music-card-play{opacity:1;transform:translateY(0)}
+.music-card-name{font-size:12px;font-weight:600;color:#e4efe8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-card-meta{font-size:10px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-now{background:rgba(6,12,9,.95);border-left:1px solid var(--border);padding:18px 14px;display:flex;flex-direction:column;gap:12px}
+.music-now-title{font-size:12px;font-weight:600;color:#c5d6ca}
+.music-now-art{width:100%;aspect-ratio:1;border-radius:10px;background:linear-gradient(145deg,#1a3023,#0c1a12);display:grid;place-items:center;font-size:48px;color:var(--green)}
+.music-now-name{font-size:14px;font-weight:700;color:#eef6f0}
+.music-now-artist{font-size:12px;color:var(--muted);margin-top:4px}
+.music-now-hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:auto}
+.music-player{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 18px;margin-top:10px;background:rgba(8,14,11,.95);border:1px solid var(--border);border-radius:12px}
+.mp-left{display:flex;align-items:center;gap:12px;min-width:180px}
+.mp-art{width:44px;height:44px;border-radius:6px;background:#1a2a20;display:grid;place-items:center;font-size:18px;color:var(--green)}
+.mp-title{font-size:12px;font-weight:600;color:#e4efe8}
+.mp-artist{font-size:10px;color:var(--muted)}
+.mp-center{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:420px}
+.mp-controls{display:flex;align-items:center;gap:14px}
+.mp-controls button{background:none;border:0;color:#9caf9f;font-size:14px;padding:4px}
+.mp-controls button:hover{color:#e4efe8}
+.mp-play{width:34px;height:34px;border-radius:50%!important;background:#e4efe8!important;color:#10251b!important;display:grid;place-items:center;font-size:12px}
+.mp-progress{display:flex;align-items:center;gap:8px;width:100%;font-size:10px;color:var(--muted)}
+.mp-bar{flex:1;height:4px;background:#1a2a20;border-radius:4px;overflow:hidden}
+.mp-bar-fill{height:100%;width:0%;background:#c5d6ca;border-radius:4px}
+.mp-right{display:flex;align-items:center;gap:8px;min-width:120px;justify-content:flex-end}
+.mp-right button{background:none;border:0;color:#9caf9f;font-size:14px}
+.mp-vol{width:80px;height:4px;background:#1a2a20;border-radius:4px;overflow:hidden}
+.mp-vol-fill{height:100%;width:70%;background:#9caf9f}
+@media(max-width:1100px){
+ .music-app{grid-template-columns:180px 1fr}
+ .music-now{display:none}
+}
+@media(max-width:800px){
+ .music-app{grid-template-columns:1fr;height:auto}
+ .music-sidebar{display:none}
+ .music-player{flex-wrap:wrap}
+}
 
-	<body>
-		<div title="Scramjet Logo" class="flex-center logo-wrapper header-center">
-			<img class="logo" src="sj.png" alt="Scramjet" />
-			<h1>Scramjet | MW</h1>
-		</div>
-		<div class="flex-center desc left-margin">
-			<p>
-				Scramjet is an experimental interception based web proxy designed to
-				evade internet censorship, bypass arbitrary web browser restrictions and
-				innovate web proxy technologies.
-			</p>
-		</div>
+/* Settings layout */
+.settings-layout{display:flex;gap:0;min-height:70vh;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:var(--panel)}
+.settings-nav{width:180px;min-width:180px;background:rgba(8,16,12,.9);border-right:1px solid var(--border);padding:18px 12px;display:flex;flex-direction:column;gap:4px}
+.settings-nav-title{font-size:12px;color:var(--green);font-weight:600;padding:6px 12px 14px;letter-spacing:.3px}
+.settings-nav-btn{text-align:left;padding:10px 14px;border:0;border-radius:10px;background:transparent;color:#b8c9be;font-size:13px;transition:.15s}
+.settings-nav-btn:hover{background:rgba(155,230,192,.08);color:#e8f5ec}
+.settings-nav-btn.active{background:rgba(155,230,192,.15);color:var(--green)}
+.settings-content{flex:1;padding:28px 32px;overflow-y:auto}
+.settings-panel{display:none}
+.settings-panel.active{display:block}
+.settings-panel h2{font-size:22px;font-weight:700;margin-bottom:22px;color:#eef6f0}
+.settings-card{background:rgba(12,22,16,.7);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.settings-card.row-between{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.settings-card-title{font-size:14px;font-weight:600;color:#e4efe8;margin-bottom:4px}
+.settings-card-desc{font-size:12px;color:var(--muted);line-height:1.45}
+.cloak-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.settings-select,.settings-input{flex:1;min-width:160px;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:#0c1610;color:#e4efe8;font-size:13px;outline:none}
+.settings-select:focus,.settings-input:focus{border-color:var(--green)}
+.settings-btn{padding:9px 16px;border-radius:10px;border:1px solid var(--border);background:#1a3023;color:var(--green);font-size:12px;font-weight:600;white-space:nowrap}
+.settings-btn:hover{background:#21402e}
+.settings-btn.ghost{background:transparent;color:#a9bdb0}
+.settings-btn.ghost:hover{border-color:#9be6c055;color:var(--green)}
+.panic-key-display{padding:9px 16px;border-radius:10px;background:#0c1610;border:1px solid var(--border);color:#c5d6ca;font-size:13px;min-width:100px;text-align:center}
+.panic-key-display.listening{border-color:var(--green);color:var(--green);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.toggle{position:relative;width:44px;height:24px;flex-shrink:0}
+.toggle input{opacity:0;width:0;height:0}
+.toggle-slider{position:absolute;inset:0;background:#1a2a20;border-radius:24px;cursor:pointer;transition:.2s;border:1px solid var(--border)}
+.toggle-slider:before{content:"";position:absolute;width:18px;height:18px;left:2px;top:2px;background:#8aa994;border-radius:50%;transition:.2s}
+.toggle input:checked+.toggle-slider{background:rgba(155,230,192,.25);border-color:var(--green)}
+.toggle input:checked+.toggle-slider:before{transform:translateX(20px);background:var(--green)}
+.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.theme-swatch{height:72px;border-radius:12px;border:2px solid transparent;cursor:pointer;position:relative;overflow:hidden;padding:0}
+.theme-swatch span{position:absolute;bottom:6px;left:8px;font-size:11px;color:#fff;text-shadow:0 1px 3px #000;font-weight:600}
+.theme-swatch.active{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.theme-swatch:hover{filter:brightness(1.1)}
+.footer{margin-top:45px;padding:20px 0;border-top:1px solid var(--border);display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.footer a{color:var(--green);text-decoration:none;margin-left:14px}
+.empty{padding:35px;text-align:center;color:var(--muted);display:none}
+@media(max-width:800px){
+ main{margin-left:83px;padding:17px 15px 35px}
+ .widgets{grid-template-columns:1fr}
+ .home-games{grid-template-columns:repeat(2,1fr)}
+ .games-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .game-image{height:105px;font-size:39px}
+ .game-info{padding:11px}
+ .page-heading h1{font-size:29px}
+ .hero{min-height:330px}
+ .settings-layout{flex-direction:column}
+ .settings-nav{width:100%;min-width:0;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--border)}
+ .theme-grid{grid-template-columns:repeat(2,1fr)}
+ .topbar{margin-bottom:20px}
+}
+@media(max-width:430px){
+ .sidebar{left:8px;width:48px;padding:10px 0}
+ .nav-button{width:36px;height:36px;font-size:16px}
+ main{margin-left:64px}
+ main{margin-left:72px;padding:13px 10px 30px}
+ .brand-icon{width:39px;height:39px}
+ .status{font-size:10px;padding:8px}
+ .wordmark{font-size:20px}
+ .hero h1{letter-spacing:-3px}
+ .search-wrap{height:55px}
+ .search-wrap button{padding:0 12px}
+ .games-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .game-info h3{font-size:12px}
+ .game-info p{font-size:10px}
+ .footer{flex-direction:column;gap:12px}
+}
+</style>
+</head>
+<body>
+<div class="background"></div>
 
-		<form id="sj-form" class="flex-center">
-			<input
-				id="sj-search-engine"
-				value="https://www.google.com/search?q=%s"
-				type="hidden"
-			/>
-			<input id="sj-address" type="text" placeholder="Search the web freely" />
-		</form>
-		<div class="desc left-margin">
-			<p id="sj-error"></p>
-			<pre id="sj-error-code"></pre>
-		</div>
-		<footer>
-			<div>
-				<a
-					title="The Mercury Workshop GitHub organization"
-					href="https://github.com/MercuryWorkshop"
-					>Mercury Workshop</a
-				>
-				<a
-					title="The example demo app for Scramjet"
-					href="https://github.com/MercuryWorkshop/Scramjet-Demo"
-					>GitHub</a
-				>
-				<a title="License information" href="credits.html">Credits</a>
-			</div>
-			<div>
-				<span>Scramjet &copy; MW 2025</span>
-			</div>
-		</footer>
-	</body>
+<aside class="sidebar">
+ <button class="nav-button active" data-page="home" title="Home">⌂</button>
+ <button class="nav-button" data-page="games" title="Games">▦</button>
+ <button class="nav-button" data-page="browser" title="Browser">◎</button>
+ <button class="nav-button" data-page="music" title="Music">♪</button>
+ <button class="nav-button" data-page="favorites" title="Favorites">☁</button>
+ <button class="nav-button" data-page="settings" title="Settings" style="margin-top:6px">⚙</button>
+</aside>
+
+<main>
+<header class="topbar">
+ <div class="wordmark">Zo<span>run</span></div>
+ <div class="top-actions">
+  <div class="status"><i></i> Zorun online</div>
+  <button class="icon-btn" onclick="showPage('settings')">⚙</button>
+ </div>
+</header>
+
+<!-- HOME -->
+<section class="page active" id="home">
+ <div class="hero">
+  <div class="hero-tag">YOUR SPACE ON THE INTERNET</div>
+  <h1>Zo<span style="color:var(--green)">run</span></h1>
+  <p>A cleaner place to browse, play, and explore.</p>
+  <form class="search-wrap" id="main-search">
+   <span class="glass">⌕</span>
+   <input id="main-input" placeholder="Search the web or enter a URL..." autocomplete="off">
+   <button type="submit">Search ↗</button>
+  </form>
+  <div class="quick-links">
+   <button onclick="showPage('games')">🎮 Games</button>
+   <button onclick="showPage('browser')">🌐 Browser</button>
+   <button onclick="window.open('https://music.youtube.com/','_blank')">♫ Music</button>
+   <button onclick="window.open('https://drive.google.com/','_blank')">☁ Drive</button>
+   <button onclick="showPage('favorites')">♡ Favorites</button>
+  </div>
+ </div>
+
+ <div class="section">
+  <div class="section-heading">
+   <div><h2>Dashboard</h2><p>Your local information</p></div>
+  </div>
+  <div class="widgets">
+   <div class="widget">
+    <div class="widget-label">◷ LOCAL TIME</div>
+    <div class="widget-value" id="clock">--:--</div>
+    <div class="widget-subtitle" id="date">Loading date...</div>
+   </div>
+   <div class="widget">
+    <div class="widget-label">☀ LOCAL WEATHER</div>
+    <div class="widget-value"><span id="weather-icon">🌡️</span> <span id="temperature">--°</span></div>
+    <div class="widget-subtitle" id="weather-description">Getting weather...</div>
+   </div>
+   <div class="widget">
+    <div class="widget-label">▰ BATTERY</div>
+    <div class="widget-value" id="battery">--%</div>
+    <div class="widget-subtitle" id="battery-status">Checking battery...</div>
+   </div>
+  </div>
+ </div>
+
+ <div class="section">
+  <div class="section-heading">
+   <div><h2>Popular games</h2><p>Jump back into the action</p></div>
+   <button class="text-button" onclick="showPage('games')">View all →</button>
+  </div>
+  <div class="home-games" id="popular-games"></div>
+ </div>
+</section>
+
+<!-- GAMES -->
+<section class="page" id="games">
+ <div class="page-heading"><h1>Game Library</h1><p>Find something fun to play.</p></div>
+ <div class="toolbar">
+  <input class="game-search" id="game-search" placeholder="⌕ Search games..." oninput="renderGames()">
+  <button class="filter-button active" data-filter="all" onclick="setFilter('all',this)">All games</button>
+  <button class="filter-button" data-filter="favorites" onclick="setFilter('favorites',this)">♡ Favorites</button>
+ </div>
+ <div class="games-grid" id="games-grid"></div>
+ <div class="empty" id="games-empty">No games found.</div>
+ <div id="player">
+  <div class="player-topbar">
+   <div class="player-left">
+    <button class="player-back" onclick="closeGame()" title="Back">←</button>
+    <h2 id="game-title">Game</h2>
+   </div>
+   <div class="player-right">
+    <button class="player-action" onclick="toggleGameFullscreen()" title="Fullscreen">⛶</button>
+   </div>
+  </div>
+  <div class="player-stage">
+   <div class="game-loader" id="game-loader">
+    <div class="loader-icon" id="loader-icon">🎮</div>
+    <div class="loader-title" id="loader-title">Game</div>
+    <div class="loader-bar-wrap"><div class="loader-bar" id="loader-bar"></div></div>
+    <div class="loader-text">loading game files</div>
+    <div class="loader-sub">fullscreen is top right</div>
+   </div>
+   <div class="game-fallback" id="game-fallback">
+    <div class="fallback-icon">🎮</div>
+    <div class="fallback-title">This game can’t run in the player</div>
+    <div class="fallback-desc">The site blocks embedding. Open it in a new tab, or use the proxy.</div>
+    <button class="fallback-btn" id="fallback-open">Open Game ↗</button>
+    <button class="fallback-btn" id="fallback-proxy" style="margin-top:8px;background:transparent;border:1px solid var(--border);color:var(--green)">Open via Proxy ↗</button>
+    <button class="fallback-secondary" onclick="closeGame()">← Back to library</button>
+   </div>
+   <iframe id="game-frame" src="about:blank" title="Game player" allowfullscreen></iframe>
+  </div>
+ </div>
+</section>
+
+<!-- BROWSER -->
+<section class="page" id="browser">
+ <div class="page-heading"><h1>Browser</h1><p>Open a website or search the web.</p></div>
+ <div class="browser-box">
+  <div class="browser-toolbar">
+   <button onclick="browserBack()" title="Back">←</button>
+   <button onclick="browserForward()" title="Forward">→</button>
+   <button onclick="browserReload()" title="Reload">↻</button>
+   <form id="browser-form">
+    <input class="browser-input" id="browser-address" placeholder="Enter a URL or search..." autocomplete="off">
+    <button type="submit">Go</button>
+   </form>
+  </div>
+  <iframe class="browser-frame" id="browser-frame" src="about:blank" title="Browser window"></iframe>
+  <div class="browser-message">Some websites block being displayed inside another website. If one does not load, open it in a new tab.</div>
+ </div>
+</section>
+
+<!-- FAVORITES -->
+<section class="page" id="favorites">
+ <div class="page-heading"><h1>Your Favorites</h1><p>Your saved games, all in one place.</p></div>
+ <div class="games-grid" id="favorites-grid"></div>
+ <div class="empty" id="favorites-empty">You haven't saved any games yet. Tap ♡ on a game to save it.</div>
+</section>
+
+<!-- MUSIC -->
+<section class="page" id="music">
+ <div class="music-app">
+  <aside class="music-sidebar">
+   <div class="music-lib-title">Your Library</div>
+   <div class="music-lib-tabs">
+    <button class="music-chip active">Playlists</button>
+    <button class="music-chip">Artists</button>
+    <button class="music-chip">Albums</button>
+   </div>
+   <div class="music-lib-list" id="music-lib-list"></div>
+  </aside>
+  <div class="music-main">
+   <div class="music-topbar">
+    <div class="music-search-wrap">
+     <span>⌕</span>
+     <input id="music-search" placeholder="What do you want to play?" oninput="filterMusic()">
+    </div>
+   </div>
+   <div class="music-filters">
+    <button class="music-chip active">All</button>
+    <button class="music-chip">Music</button>
+    <button class="music-chip">Focus</button>
+    <button class="music-chip">Chill</button>
+   </div>
+   <div class="music-section">
+    <div class="music-section-head">
+     <h2>Featured playlists</h2>
+     <button class="text-button">Show all</button>
+    </div>
+    <div class="music-grid" id="music-grid"></div>
+   </div>
+   <div class="music-section">
+    <div class="music-section-head">
+     <h2>Focus & study</h2>
+     <button class="text-button">Show all</button>
+    </div>
+    <div class="music-grid" id="music-grid-focus"></div>
+   </div>
+  </div>
+  <aside class="music-now">
+   <div class="music-now-title">Now playing</div>
+   <div class="music-now-art" id="now-art">♪</div>
+   <div class="music-now-info">
+    <div class="music-now-name" id="now-name">Nothing playing</div>
+    <div class="music-now-artist" id="now-artist">Pick a playlist to start</div>
+   </div>
+   <div class="music-now-hint">Search or choose a playlist — tracks open in a new tab (Spotify / free sources).</div>
+  </aside>
+ </div>
+ <div class="music-player">
+  <div class="mp-left">
+   <div class="mp-art" id="mp-art">♪</div>
+   <div>
+    <div class="mp-title" id="mp-title">Not playing</div>
+    <div class="mp-artist" id="mp-artist">—</div>
+   </div>
+  </div>
+  <div class="mp-center">
+   <div class="mp-controls">
+    <button title="Shuffle">⇄</button>
+    <button title="Previous">⏮</button>
+    <button class="mp-play" id="mp-play" title="Play">▶</button>
+    <button title="Next">⏭</button>
+    <button title="Repeat">↻</button>
+   </div>
+   <div class="mp-progress">
+    <span id="mp-current">0:00</span>
+    <div class="mp-bar"><div class="mp-bar-fill" id="mp-bar-fill"></div></div>
+    <span id="mp-total">0:00</span>
+   </div>
+  </div>
+  <div class="mp-right">
+   <button title="Volume">🔊</button>
+   <div class="mp-vol"><div class="mp-vol-fill"></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="settings">
+ <div class="settings-layout">
+  <aside class="settings-nav">
+   <div class="settings-nav-title">settings</div>
+   <button class="settings-nav-btn active" data-panel="cloak" onclick="showSettingsPanel('cloak')">◉ cloak</button>
+   <button class="settings-nav-btn" data-panel="panic" onclick="showSettingsPanel('panic')">⚡ panic</button>
+   <button class="settings-nav-btn" data-panel="theme" onclick="showSettingsPanel('theme')">◐ theme</button>
+   <button class="settings-nav-btn" data-panel="general" onclick="showSettingsPanel('general')">☰ general</button>
+  </aside>
+  <div class="settings-content">
+   <!-- CLOAK -->
+   <div class="settings-panel active" id="panel-cloak">
+    <h2>cloak</h2>
+    <div class="settings-card">
+     <div class="settings-card-title">tab cloak</div>
+     <div class="settings-card-desc">changes the tab title and icon. google classroom is the default.</div>
+     <div class="cloak-row">
+      <select id="cloak-preset" class="settings-select">
+       <option value="classroom">google classroom</option>
+       <option value="drive">google drive</option>
+       <option value="docs">google docs</option>
+       <option value="gmail">gmail</option>
+       <option value="canvas">canvas</option>
+       <option value="schoology">schoology</option>
+       <option value="none">none (zorun)</option>
+      </select>
+      <button class="settings-btn" onclick="applyCloak()">save</button>
+      <button class="settings-btn ghost" onclick="resetCloak()">reset</button>
+     </div>
+    </div>
+    <div class="settings-card row-between">
+     <div>
+      <div class="settings-card-title">about:blank cloak</div>
+      <div class="settings-card-desc">open zorun in an about:blank window for extra stealth</div>
+     </div>
+     <button class="settings-btn" onclick="openAboutBlank()">open</button>
+    </div>
+   </div>
+   <!-- PANIC -->
+   <div class="settings-panel" id="panel-panic">
+    <h2>panic</h2>
+    <div class="settings-card">
+     <div class="settings-card-title">panic key</div>
+     <div class="settings-card-desc">press capture, then your key combo. it gets saved.</div>
+     <div class="cloak-row">
+      <div class="panic-key-display" id="panic-key-display">not set</div>
+      <button class="settings-btn" id="panic-capture-btn" onclick="startPanicCapture()">capture</button>
+      <button class="settings-btn ghost" onclick="clearPanicKey()">clear</button>
+     </div>
+    </div>
+    <div class="settings-card">
+     <div class="settings-card-title">panic url</div>
+     <div class="settings-card-desc">where the panic key sends you</div>
+     <div class="cloak-row">
+      <input class="settings-input" id="panic-url" value="https://www.google.com/" placeholder="https://...">
+      <button class="settings-btn" onclick="savePanicUrl()">save</button>
+      <button class="settings-btn ghost" onclick="window.location.href=document.getElementById('panic-url').value">go now</button>
+     </div>
+    </div>
+    <div class="settings-card row-between">
+     <div>
+      <div class="settings-card-title">close protection</div>
+      <div class="settings-card-desc">warn before reloading or closing the tab</div>
+     </div>
+     <label class="toggle">
+      <input type="checkbox" id="close-protection" onchange="toggleCloseProtection(this.checked)">
+      <span class="toggle-slider"></span>
+     </label>
+    </div>
+   </div>
+   <!-- THEME -->
+   <div class="settings-panel" id="panel-theme">
+    <h2>theme</h2>
+    <div class="settings-card">
+     <div class="theme-grid" id="theme-grid">
+      <button class="theme-swatch active" data-theme="default" onclick="setTheme('default')" style="background:linear-gradient(135deg,#0b1a12,#1a3324)"><span>default</span></button>
+      <button class="theme-swatch" data-theme="forest" onclick="setTheme('forest')" style="background:linear-gradient(135deg,#0a1f14,#1e3d2a)"><span>forest</span></button>
+      <button class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight')" style="background:linear-gradient(135deg,#0a0e1a,#1a2333)"><span>midnight</span></button>
+      <button class="theme-swatch" data-theme="ember" onclick="setTheme('ember')" style="background:linear-gradient(135deg,#1a0e0a,#33201a)"><span>ember</span></button>
+      <button class="theme-swatch" data-theme="slate" onclick="setTheme('slate')" style="background:linear-gradient(135deg,#12151a,#1e242e)"><span>slate</span></button>
+      <button class="theme-swatch" data-theme="ocean" onclick="setTheme('ocean')" style="background:linear-gradient(135deg,#0a1520,#142a3d)"><span>ocean</span></button>
+     </div>
+    </div>
+    <div class="settings-card">
+     <div class="settings-card-title">custom background</div>
+     <div class="settings-card-desc">paste an image url. leave blank for solid theme color.</div>
+     <div class="cloak-row">
+      <input class="settings-input" id="custom-bg" placeholder="https://example.com/image.jpg">
+      <button class="settings-btn" onclick="saveCustomBg()">save</button>
+      <button class="settings-btn ghost" onclick="clearCustomBg()">clear</button>
+     </div>
+    </div>
+   </div>
+   <!-- GENERAL -->
+   <div class="settings-panel" id="panel-general">
+    <h2>general</h2>
+    <div class="settings-card row-between">
+     <div>
+      <div class="settings-card-title">clear favorites</div>
+      <div class="settings-card-desc">remove all saved games</div>
+     </div>
+     <button class="settings-btn ghost" onclick="clearFavorites()">clear</button>
+    </div>
+    <div class="settings-card row-between">
+     <div>
+      <div class="settings-card-title">reset all settings</div>
+      <div class="settings-card-desc">restore cloak, panic, and theme defaults</div>
+     </div>
+     <button class="settings-btn ghost" onclick="resetAllSettings()">reset</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer class="footer">
+ <span>© 2026 Zorun. Made for exploring.</span>
+ <span><a href="https://discord.com/" target="_blank" rel="noopener">Discord</a><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a></span>
+</footer>
+</main>
+
+<script>
+const games=[
+ // [name, emoji, description, url, icon (optional)]
+ ["Drive Mad","🚗","Driving and physics game","https://www.drivemad.com/",""],
+ ["Slope","🟢","Fast-paced 3D ball game","https://slopegame.io/",""],
+ ["Shell Shockers","🥚","Multiplayer egg shooter","https://shellshock.io/",""],
+ ["2048","🔢","Number puzzle game","https://play2048.co/",""],
+ ["Retro Bowl","🏈","Retro-style football game","https://retrobowl.me/",""],
+ ["Basketball Stars","🏀","Basketball shooting and matches","https://www.crazygames.com/game/basketball-stars",""],
+ ["Moto X3M","🏍️","Motorbike stunt racing","https://www.coolmathgames.com/0-moto-x3m",""],
+ ["Run 3","🏃","Run through space tunnels","https://run3.io/",""],
+ ["Happy Wheels","🚴","Physics-based obstacle game","https://www.totaljerkface.com/happy_wheels.tjf",""],
+ ["Tiny Fishing","🎣","Relaxing fishing game","https://www.crazygames.com/game/tiny-fishing",""],
+ ["Paper.io 2","🟦","Claim territory and expand","https://paper-io.com/",""],
+ ["Geometry Dash","🔺","Rhythm-based platformer","https://geometrydash.io/",""],
+ ["Drift Hunters","🏎️","3D drifting simulator","https://drifthunters.com/",""],
+ ["Madalin Stunt Cars 2","🚘","Open-world stunt driving","https://www.madalingames.com/madalin-stunt-cars-2/",""],
+ ["Cookie Clicker","🍪","Build a cookie empire","https://orteil.dashnet.org/cookieclicker/",""],
+ ["Duck Life","🦆","Train and race your duck","https://www.coolmathgames.com/0-duck-life",""],
+ ["Fireboy and Watergirl","🔥","Cooperative puzzle platformer","https://www.coolmathgames.com/0-fireboy-and-water-girl-in-the-forest-temple",""],
+ ["1v1.LOL","🎯","Build and battle game","https://1v1.lol/",""],
+ ["Bloxd.io","🧱","Block-building multiplayer game","https://bloxd.io/",""],
+ ["Agar.io","🟣","Grow and compete online","https://agar.io/",""],
+ ["Slither.io","🐍","Multiplayer snake game","https://slither.io/",""],
+ ["Snow Rider 3D","⛷️","Snowboarding obstacle game","https://snowrider3d.com/",""],
+ ["World's Hardest Game","🔴","Challenging maze game","https://www.coolmathgames.com/0-worlds-hardest-game",""],
+ ["Crossy Road","🐔","Cross roads without getting hit","https://poki.com/en/g/crossy-road",""],
+ ["Stack","🟩","Stack blocks as high as possible","https://www.coolmathgames.com/0-stack",""],
+ ["Stickman Hook","🪝","Swing through fun levels","https://poki.com/en/g/stickman-hook",""],
+ ["Vex 7","🤸","Platforming obstacle challenge","https://www.crazygames.com/game/vex-7",""],
+ ["Getaway Shootout","🏃","Two-player racing challenge","https://www.coolmathgames.com/0-getaway-shootout",""],
+ ["Rooftop Snipers","🏙️","Two-player rooftop game","https://www.crazygames.com/game/rooftop-snipers",""]
+];
+
+let filter="all";
+// Safe storage (avoids SecurityError in sandboxed contexts)
+const memoryStore={};
+const storage={
+ get(key){
+  try{return localStorage.getItem(key)}catch(e){return memoryStore[key]??null}
+ },
+ set(key,val){
+  try{localStorage.setItem(key,val)}catch(e){memoryStore[key]=val}
+ }
+};
+let favorites=JSON.parse(storage.get("zorun-favorites")||"[]");
+let browserHistory=[];
+let browserIndex=-1;
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav-button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===id);
+ });
+ closeGame();
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(id==="favorites")renderFavorites();
+ if(id==="games")renderGames();
+}
+document.querySelectorAll(".nav-button[data-page]").forEach(b=>{
+ b.addEventListener("click",()=>showPage(b.dataset.page));
+});
+
+function makeCard(game){
+ const [name,emoji,description,url,icon]=game;
+ const saved=favorites.includes(name);
+ const iconHtml = icon
+  ? `<img src="${icon}" alt="${name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+     <span class="emoji-fallback" style="display:none">${emoji}</span>`
+  : `<span class="emoji-fallback">${emoji}</span>`;
+ return `<article class="game-card">
+  <div class="game-image">
+   ${iconHtml}
+   <button class="favorite ${saved?"saved":""}" aria-label="Toggle favorite" onclick="toggleFavorite('${name.replace(/'/g,"\\'")}')">${saved?"♥":"♡"}</button>
+  </div>
+  <div class="game-info">
+   <h3>${name}</h3><p>${description}</p>
+   <button class="play-button" onclick="openGame('${name.replace(/'/g,"\\'")}','${url}','${emoji}')">Play Game</button>
+  </div>
+ </article>`;
+}
+function renderGames(){
+ const q=document.getElementById("game-search").value.toLowerCase().trim();
+ const list=games.filter(g=>(filter==="all"||favorites.includes(g[0]))&&g[0].toLowerCase().includes(q));
+ document.getElementById("games-grid").innerHTML=list.map(makeCard).join("");
+ document.getElementById("games-empty").style.display=list.length?"none":"block";
+}
+function setFilter(value,button){
+ filter=value;
+ document.querySelectorAll("[data-filter]").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderGames();
+}
+function toggleFavorite(name){
+ favorites=favorites.includes(name)?favorites.filter(x=>x!==name):[...favorites,name];
+ storage.set("zorun-favorites",JSON.stringify(favorites));
+ renderGames();renderFavorites();
+}
+function renderFavorites(){
+ const list=games.filter(g=>favorites.includes(g[0]));
+ document.getElementById("favorites-grid").innerHTML=list.map(makeCard).join("");
+ document.getElementById("favorites-empty").style.display=list.length?"none":"block";
+}
+function clearFavorites(){
+ if(confirm("Remove all saved favorites?")){
+  favorites=[];
+  storage.set("zorun-favorites","[]");
+  renderFavorites();renderGames();
+ }
+}
+const PROXY_ORIGIN="https://zorun-proxy.onrender.com";
+let loaderInterval=null;
+let currentGameUrl="";
+let loadWatchdog=null;
+function openGame(name,url,emoji="🎮"){
+ const player=document.getElementById("player");
+ const loader=document.getElementById("game-loader");
+ const fallback=document.getElementById("game-fallback");
+ const bar=document.getElementById("loader-bar");
+ const frame=document.getElementById("game-frame");
+ currentGameUrl=url;
+
+ player.classList.add("active");
+ document.body.style.overflow="hidden";
+ document.getElementById("game-title").textContent=name;
+ document.getElementById("loader-title").textContent=name;
+ document.getElementById("loader-icon").textContent=emoji||"🎮";
+
+ // Reset UI
+ loader.classList.remove("hidden");
+ fallback.classList.remove("show");
+ bar.style.width="0%";
+ frame.removeAttribute("src");
+ frame.src="about:blank";
+
+ // Animate progress bar
+ let progress=0;
+ clearInterval(loaderInterval);
+ clearTimeout(loadWatchdog);
+ loaderInterval=setInterval(()=>{
+  progress+=Math.random()*11+3;
+  if(progress>92)progress=92;
+  bar.style.width=progress+"%";
+ },180);
+
+ let settled=false;
+ const finishLoader=()=>{
+  if(settled)return;
+  settled=true;
+  clearInterval(loaderInterval);
+  clearTimeout(loadWatchdog);
+  bar.style.width="100%";
+  setTimeout(()=>loader.classList.add("hidden"),280);
+ };
+
+ // Load the game
+ setTimeout(()=>{ frame.src=url; },50);
+
+ // onload = iframe got a response (even if blocked content). Hide loader and stay in player.
+ frame.onload=()=>{
+  // Ignore the initial about:blank load
+  try{
+   const loc=frame.contentWindow.location.href;
+   if(!loc||loc==="about:blank")return;
+  }catch(e){
+   // Cross-origin means a real page loaded — treat as success
+  }
+  finishLoader();
+ };
+
+ // Only show fallback if nothing loaded after a long wait
+ loadWatchdog=setTimeout(()=>{
+  if(settled)return;
+  finishLoader();
+  // If still blank after timeout, offer open in new tab
+  try{
+   const loc=frame.contentWindow.location.href;
+   if(!loc||loc==="about:blank")showFallback();
+  }catch(e){
+   // Cross-origin content is present — game is running, do not show fallback
+  }
+ },8000);
+
+ document.getElementById("fallback-open").onclick=()=>{
+  window.open(currentGameUrl,"_blank","noopener");
+ };
+ const proxyBtn=document.getElementById("fallback-proxy");
+ if(proxyBtn)proxyBtn.onclick=()=>{
+  window.open(PROXY_ORIGIN,"_blank","noopener");
+ };
+}
+function showFallback(){
+ const fallback=document.getElementById("game-fallback");
+ const loader=document.getElementById("game-loader");
+ if(fallback)fallback.classList.add("show");
+ if(loader)loader.classList.add("hidden");
+}
+function closeGame(){
+ const p=document.getElementById("player");
+ if(!p)return;
+ clearInterval(loaderInterval);
+ clearTimeout(loadWatchdog);
+ p.classList.remove("active");
+ document.body.style.overflow="";
+ document.getElementById("game-frame").src="about:blank";
+ document.getElementById("game-loader").classList.remove("hidden");
+ document.getElementById("game-fallback").classList.remove("show");
+ document.getElementById("loader-bar").style.width="0%";
+ if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+}
+function toggleGameFullscreen(){
+ const stage=document.querySelector(".player-stage");
+ if(!stage)return;
+ if(!document.fullscreenElement){
+  stage.requestFullscreen?.()||stage.webkitRequestFullscreen?.();
+ }else{
+  document.exitFullscreen?.()||document.webkitExitFullscreen?.();
+ }
+}
+
+function searchUrl(value){
+ const q=value.trim();
+ if(!q)return null;
+ if(/^https?:\/\//i.test(q))return q;
+ if(/^[\w-]+(\.[\w-]+)+([/?#].*)?$/i.test(q)&&!q.includes(" "))
+  return "https://"+q;
+ return "https://www.google.com/search?q="+encodeURIComponent(q);
+}
+document.getElementById("main-search").addEventListener("submit",e=>{
+ e.preventDefault();
+ const url=searchUrl(document.getElementById("main-input").value);
+ if(url)window.open(url,"_blank","noopener");
+});
+function browserGo(value,add=true){
+ const url=searchUrl(value);
+ if(!url)return;
+ document.getElementById("browser-address").value=url;
+ document.getElementById("browser-frame").src=url;
+ if(add){
+  browserHistory=browserHistory.slice(0,browserIndex+1);
+  browserHistory.push(url);browserIndex++;
+ }
+}
+document.getElementById("browser-form").addEventListener("submit",e=>{
+ e.preventDefault();browserGo(document.getElementById("browser-address").value);
+});
+function browserBack(){
+ if(browserIndex>0){browserIndex--;browserGo(browserHistory[browserIndex],false)}
+}
+function browserForward(){
+ if(browserIndex<browserHistory.length-1){browserIndex++;browserGo(browserHistory[browserIndex],false)}
+}
+function browserReload(){
+ const f=document.getElementById("browser-frame");f.src=f.src;
+}
+
+function updateClock(){
+ const n=new Date();
+ document.getElementById("clock").textContent=n.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+ document.getElementById("date").textContent=n.toLocaleDateString([],{weekday:"long",month:"long",day:"numeric"});
+}
+updateClock();setInterval(updateClock,1000);
+
+async function getWeather(){
+ const d=document.getElementById("weather-description");
+ if(!navigator.geolocation){d.textContent="Location unavailable";return}
+ navigator.geolocation.getCurrentPosition(async p=>{
+  try{
+   const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&current=temperature_2m,relative_humidity_2m,weather_code&temperature_unit=fahrenheit`);
+   if(!r.ok)throw Error();
+   const c=(await r.json()).current;
+   document.getElementById("temperature").textContent=Math.round(c.temperature_2m)+"°F";
+   const w=weatherInfo(c.weather_code);
+   document.getElementById("weather-icon").textContent=w[0];
+   d.textContent=w[1]+" · Humidity "+c.relative_humidity_2m+"%";
+  }catch{d.textContent="Unable to load weather"}
+ },()=>{d.textContent="Allow location access for weather"});
+}
+function weatherInfo(c){
+ if(c===0)return["☀️","Clear sky"];
+ if(c<=3)return["🌤️","Partly cloudy"];
+ if(c<=48)return["🌫️","Foggy"];
+ if(c<=67)return["🌧️","Rain"];
+ if(c<=77)return["❄️","Snow"];
+ if(c<=82)return["🌦️","Rain showers"];
+ if(c<=86)return["🌨️","Snow showers"];
+ if(c>=95)return["⛈️","Thunderstorm"];
+ return["☁️","Cloudy"];
+}
+getWeather();
+
+async function getBattery(){
+ const b=document.getElementById("battery"),s=document.getElementById("battery-status");
+ if(!navigator.getBattery){b.textContent="Unavailable";s.textContent="Not supported by this browser";return}
+ try{
+  const m=await navigator.getBattery();
+  function update(){
+   b.textContent=Math.round(m.level*100)+"%";
+   s.textContent=m.charging?"⚡ Charging":"On battery power";
+  }
+  update();m.addEventListener("levelchange",update);m.addEventListener("chargingchange",update);
+ }catch{b.textContent="Unavailable";s.textContent="Unable to read battery"}
+}
+getBattery();
+
+document.getElementById("popular-games").innerHTML=
+ games.slice(0,4).map(g=>`<div class="mini-game" onclick="showPage('games')"><span>${g[1]}</span><h3>${g[0]}</h3></div>`).join("");
+renderGames();renderFavorites();
+
+/* ========== MUSIC ========== */
+const playlists=[
+ {name:"Liked Songs",meta:"Playlist • 0 songs",emoji:"💚",color:"linear-gradient(135deg,#4c1d95,#1e3a5f)",url:"https://open.spotify.com/collection/tracks"},
+ {name:"Christmas Classics",meta:"Holiday favorites",emoji:"🎄",color:"linear-gradient(135deg,#1a4d2e,#0d2818)",url:"https://open.spotify.com/search/christmas%20classics"},
+ {name:"Christmas Hits",meta:"Seasonal hits",emoji:"❄️",color:"linear-gradient(135deg,#7f1d1d,#450a0a)",url:"https://open.spotify.com/search/christmas%20hits"},
+ {name:"Calm Piano",meta:"Focus & study",emoji:"🎹",color:"linear-gradient(135deg,#1e3a5f,#0f172a)",url:"https://open.spotify.com/search/calm%20piano"},
+ {name:"Lofi Beats",meta:"Chill hop",emoji:"🎧",color:"linear-gradient(135deg,#312e81,#1e1b4b)",url:"https://open.spotify.com/search/lofi%20beats"},
+ {name:"Jazzy Christmas",meta:"Smooth holiday",emoji:"🎷",color:"linear-gradient(135deg,#1e3a8a,#172554)",url:"https://open.spotify.com/search/jazzy%20christmas"},
+ {name:"Deep Focus",meta:"Instrumental",emoji:"🧠",color:"linear-gradient(135deg,#064e3b,#022c22)",url:"https://open.spotify.com/search/deep%20focus"},
+ {name:"Night Drive",meta:"Synth & ambient",emoji:"🚗",color:"linear-gradient(135deg,#3b0764,#1e1b4b)",url:"https://open.spotify.com/search/night%20drive"},
+ {name:"Acoustic Morning",meta:"Soft starts",emoji:"☀️",color:"linear-gradient(135deg,#713f12,#422006)",url:"https://open.spotify.com/search/acoustic%20morning"},
+ {name:"Gaming Energy",meta:"Upbeat mix",emoji:"🎮",color:"linear-gradient(135deg,#9f1239,#4c0519)",url:"https://open.spotify.com/search/gaming%20music"},
+ {name:"Rainy Day Jazz",meta:"Mellow jazz",emoji:"🌧️",color:"linear-gradient(135deg,#1e293b,#0f172a)",url:"https://open.spotify.com/search/jazz%20rain"},
+ {name:"Indie Folk",meta:"Warm acoustics",emoji:"🎸",color:"linear-gradient(135deg,#3f6212,#1a2e05)",url:"https://open.spotify.com/search/indie%20folk"}
+];
+function renderMusic(list){
+ const data=list||playlists;
+ const featured=data.slice(0,7);
+ const focus=data.slice(3,10);
+ const card=(p)=>`<div class="music-card" onclick="playPlaylist('${p.name.replace(/'/g,"\\'")}','${p.url}','${p.emoji}')">
+  <div class="music-card-art" style="background:${p.color}">${p.emoji}
+   <button class="music-card-play" onclick="event.stopPropagation();playPlaylist('${p.name.replace(/'/g,"\\'")}','${p.url}','${p.emoji}')">▶</button>
+  </div>
+  <div class="music-card-name">${p.name}</div>
+  <div class="music-card-meta">${p.meta}</div>
+ </div>`;
+ document.getElementById("music-grid").innerHTML=featured.map(card).join("");
+ document.getElementById("music-grid-focus").innerHTML=focus.map(card).join("");
+ document.getElementById("music-lib-list").innerHTML=data.slice(0,8).map(p=>`
+  <div class="music-lib-item" onclick="playPlaylist('${p.name.replace(/'/g,"\\'")}','${p.url}','${p.emoji}')">
+   <div class="music-lib-icon" style="background:${p.color}">${p.emoji}</div>
+   <div><div class="lib-name">${p.name}</div><div class="lib-meta">${p.meta}</div></div>
+  </div>`).join("");
+}
+function filterMusic(){
+ const q=(document.getElementById("music-search")?.value||"").toLowerCase().trim();
+ renderMusic(q?playlists.filter(p=>p.name.toLowerCase().includes(q)||p.meta.toLowerCase().includes(q)):null);
+}
+function playPlaylist(name,url,emoji){
+ document.getElementById("now-name").textContent=name;
+ document.getElementById("now-artist").textContent="Opening playlist…";
+ document.getElementById("now-art").textContent=emoji||"♪";
+ document.getElementById("mp-title").textContent=name;
+ document.getElementById("mp-artist").textContent="Playlist";
+ document.getElementById("mp-art").textContent=emoji||"♪";
+ window.open(url,"_blank","noopener");
+}
+renderMusic();
+
+/* ========== SETTINGS ========== */
+const cloakPresets={
+ classroom:{title:"Google Classroom",icon:"https://ssl.gstatic.com/classroom/favicon.png"},
+ drive:{title:"Google Drive",icon:"https://ssl.gstatic.com/docs/doclist/images/drive_2022q3_32dp.png"},
+ docs:{title:"Google Docs",icon:"https://ssl.gstatic.com/docs/documents/images/kix-favicon7.ico"},
+ gmail:{title:"Gmail",icon:"https://ssl.gstatic.com/ui/v1/icons/mail/rfr/gmail.ico"},
+ canvas:{title:"Canvas",icon:"https://du11hjcvx0uqb.cloudfront.net/dist/images/favicon-e10d657a73.ico"},
+ schoology:{title:"Schoology",icon:"https://www.schoology.com/sites/default/files/favicon.ico"},
+ none:{title:"Zorun",icon:""}
+};
+function showSettingsPanel(id){
+ document.querySelectorAll(".settings-panel").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll(".settings-nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.panel===id));
+ document.getElementById("panel-"+id)?.classList.add("active");
+}
+function applyCloak(){
+ const key=document.getElementById("cloak-preset").value;
+ const preset=cloakPresets[key]||cloakPresets.none;
+ document.title=preset.title;
+ let link=document.querySelector("link[rel*='icon']")||document.createElement("link");
+ link.type="image/x-icon";link.rel="shortcut icon";
+ link.href=preset.icon||"";
+ if(!link.parentNode)document.head.appendChild(link);
+ storage.set("zorun-cloak",key);
+}
+function resetCloak(){
+ document.getElementById("cloak-preset").value="none";
+ applyCloak();
+}
+function openAboutBlank(){
+ const win=window.open("about:blank","_blank");
+ if(!win)return alert("Popup blocked — allow popups for this site.");
+ win.document.write(`<!doctype html><html><head><title>${document.title}</title></head><body style="margin:0"><iframe src="${location.href}" style="border:0;width:100vw;height:100vh" allowfullscreen></iframe></body></html>`);
+ win.document.close();
+}
+// Panic
+let panicKey=storage.get("zorun-panic-key")||"";
+let capturingPanic=false;
+function updatePanicDisplay(){
+ document.getElementById("panic-key-display").textContent=panicKey||"not set";
+}
+function startPanicCapture(){
+ capturingPanic=true;
+ const el=document.getElementById("panic-key-display");
+ el.textContent="press a key...";
+ el.classList.add("listening");
+ document.getElementById("panic-capture-btn").textContent="listening";
+}
+function clearPanicKey(){
+ panicKey="";
+ storage.set("zorun-panic-key","");
+ updatePanicDisplay();
+}
+document.addEventListener("keydown",e=>{
+ if(capturingPanic){
+  e.preventDefault();
+  const parts=[];
+  if(e.ctrlKey)parts.push("Ctrl");
+  if(e.altKey)parts.push("Alt");
+  if(e.shiftKey)parts.push("Shift");
+  if(e.metaKey)parts.push("Meta");
+  if(!["Control","Alt","Shift","Meta"].includes(e.key))parts.push(e.key.length===1?e.key.toUpperCase():e.key);
+  panicKey=parts.join("+");
+  storage.set("zorun-panic-key",panicKey);
+  capturingPanic=false;
+  document.getElementById("panic-key-display").classList.remove("listening");
+  document.getElementById("panic-capture-btn").textContent="capture";
+  updatePanicDisplay();
+  return;
+ }
+ if(panicKey){
+  const parts=[];
+  if(e.ctrlKey)parts.push("Ctrl");
+  if(e.altKey)parts.push("Alt");
+  if(e.shiftKey)parts.push("Shift");
+  if(e.metaKey)parts.push("Meta");
+  if(!["Control","Alt","Shift","Meta"].includes(e.key))parts.push(e.key.length===1?e.key.toUpperCase():e.key);
+  if(parts.join("+")===panicKey){
+   const url=storage.get("zorun-panic-url")||"https://www.google.com/";
+   location.href=url;
+  }
+ }
+});
+function savePanicUrl(){
+ const url=document.getElementById("panic-url").value.trim()||"https://www.google.com/";
+ storage.set("zorun-panic-url",url);
+ document.getElementById("panic-url").value=url;
+}
+function toggleCloseProtection(on){
+ storage.set("zorun-close-protect",on?"1":"");
+ if(on){
+  window.onbeforeunload=()=>"";
+ }else{
+  window.onbeforeunload=null;
+ }
+}
+// Theme
+const themes={
+ default:{"--bg":"#07120b","--panel":"rgba(12,25,17,.88)","--green":"#9be6c0","--border":"#2a4634"},
+ forest:{"--bg":"#0a1f14","--panel":"rgba(14,30,20,.9)","--green":"#8fd9a8","--border":"#2a4a35"},
+ midnight:{"--bg":"#0a0e1a","--panel":"rgba(14,18,30,.9)","--green":"#7eb8e0","--border":"#243044"},
+ ember:{"--bg":"#1a0e0a","--panel":"rgba(30,18,14,.9)","--green":"#e8a87c","--border":"#4a3020"},
+ slate:{"--bg":"#12151a","--panel":"rgba(22,26,32,.9)","--green":"#a0b4c8","--border":"#2e3640"},
+ ocean:{"--bg":"#0a1520","--panel":"rgba(12,24,36,.9)","--green":"#6ec9c0","--border":"#1e3a4a"}
+};
+function setTheme(name){
+ const t=themes[name]||themes.default;
+ Object.entries(t).forEach(([k,v])=>document.documentElement.style.setProperty(k,v));
+ document.body.style.background=t["--bg"];
+ document.querySelectorAll(".theme-swatch").forEach(s=>s.classList.toggle("active",s.dataset.theme===name));
+ storage.set("zorun-theme",name);
+}
+function saveCustomBg(){
+ const url=document.getElementById("custom-bg").value.trim();
+ if(url){
+  document.body.style.backgroundImage=`url(${url})`;
+  document.body.style.backgroundSize="cover";
+  document.body.style.backgroundPosition="center";
+  document.body.style.backgroundAttachment="fixed";
+  storage.set("zorun-custom-bg",url);
+ }else clearCustomBg();
+}
+function clearCustomBg(){
+ document.getElementById("custom-bg").value="";
+ document.body.style.backgroundImage="";
+ storage.set("zorun-custom-bg","");
+ const theme=storage.get("zorun-theme")||"default";
+ setTheme(theme);
+}
+function resetAllSettings(){
+ if(!confirm("Reset all settings to defaults?"))return;
+ resetCloak();
+ clearPanicKey();
+ document.getElementById("panic-url").value="https://www.google.com/";
+ savePanicUrl();
+ document.getElementById("close-protection").checked=false;
+ toggleCloseProtection(false);
+ clearCustomBg();
+ setTheme("default");
+}
+// Load saved settings
+(function loadSettings(){
+ const cloak=storage.get("zorun-cloak");
+ if(cloak&&cloakPresets[cloak]){
+  document.getElementById("cloak-preset").value=cloak;
+  applyCloak();
+ }
+ panicKey=storage.get("zorun-panic-key")||"";
+ updatePanicDisplay();
+ const purl=storage.get("zorun-panic-url");
+ if(purl)document.getElementById("panic-url").value=purl;
+ if(storage.get("zorun-close-protect")==="1"){
+  document.getElementById("close-protection").checked=true;
+  toggleCloseProtection(true);
+ }
+ const theme=storage.get("zorun-theme")||"default";
+ setTheme(theme);
+ const bg=storage.get("zorun-custom-bg");
+ if(bg){
+  document.getElementById("custom-bg").value=bg;
+  saveCustomBg();
+ }
+})();
+</script>
+</body>
 </html>
