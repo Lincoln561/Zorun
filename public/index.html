@@ -399,6 +399,20 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
 .toggle input:checked+.toggle-slider{background:rgba(155,230,192,.25);border-color:var(--green)}
 .toggle input:checked+.toggle-slider:before{transform:translateX(20px);background:var(--green)}
 .theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+.bg-swatch{
+ position:relative;height:72px;border-radius:12px;border:2px solid transparent;
+ cursor:pointer;overflow:hidden;background-size:cover;background-position:center;
+}
+.bg-swatch::after{
+ content:attr(data-label);position:absolute;left:0;right:0;bottom:0;
+ padding:6px 8px;font-size:11px;font-weight:600;color:#fff;
+ background:linear-gradient(transparent,rgba(0,0,0,.75));text-align:center;
+}
+.bg-swatch.active{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.bg-swatch.none-bg{background:linear-gradient(135deg,#0b1a12,#1a3324);display:grid;place-items:center}
+.bg-swatch.none-bg::after{content:none}
+.bg-swatch.none-bg span{font-size:11px;font-weight:600;color:#c5d9cc}
 .theme-swatch{height:72px;border-radius:12px;border:2px solid transparent;cursor:pointer;position:relative;overflow:hidden;padding:0}
 .theme-swatch span{position:absolute;bottom:6px;left:8px;font-size:11px;color:#fff;text-shadow:0 1px 3px #000;font-weight:600}
 .theme-swatch.active{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
@@ -733,6 +747,7 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
    <div class="settings-panel" id="panel-theme">
     <h2>theme</h2>
     <div class="settings-card">
+     <div class="settings-card-title">color theme</div>
      <div class="theme-grid" id="theme-grid">
       <button class="theme-swatch active" data-theme="default" onclick="setTheme('default')" style="background:linear-gradient(135deg,#0b1a12,#1a3324)"><span>default</span></button>
       <button class="theme-swatch" data-theme="forest" onclick="setTheme('forest')" style="background:linear-gradient(135deg,#0a1f14,#1e3d2a)"><span>forest</span></button>
@@ -743,8 +758,23 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
      </div>
     </div>
     <div class="settings-card">
+     <div class="settings-card-title">backgrounds</div>
+     <div class="settings-card-desc">pick a scene. overlays stay dark so text stays readable.</div>
+     <div class="bg-grid" id="bg-grid">
+      <button type="button" class="bg-swatch none-bg active" data-bg="none" onclick="setBackground('none')"><span>none</span></button>
+      <button type="button" class="bg-swatch" data-bg="woods" data-label="woods" onclick="setBackground('woods')" style="background-image:url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80')"></button>
+      <button type="button" class="bg-swatch" data-bg="mist" data-label="mist" onclick="setBackground('mist')" style="background-image:url('https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=800&q=80')"></button>
+      <button type="button" class="bg-swatch" data-bg="night" data-label="night" onclick="setBackground('night')" style="background-image:url('https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=800&q=80')"></button>
+      <button type="button" class="bg-swatch" data-bg="mountains" data-label="mountains" onclick="setBackground('mountains')" style="background-image:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80')"></button>
+      <button type="button" class="bg-swatch" data-bg="ocean" data-label="ocean" onclick="setBackground('ocean')" style="background-image:url('https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=800&q=80')"></button>
+      <button type="button" class="bg-swatch" data-bg="city" data-label="city" onclick="setBackground('city')" style="background-image:url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=80')"></button>
+      <button type="button" class="bg-swatch" data-bg="aurora" data-label="aurora" onclick="setBackground('aurora')" style="background-image:url('https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=800&q=80')"></button>
+      <button type="button" class="bg-swatch" data-bg="desert" data-label="desert" onclick="setBackground('desert')" style="background-image:url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=80')"></button>
+     </div>
+    </div>
+    <div class="settings-card">
      <div class="settings-card-title">custom background</div>
-     <div class="settings-card-desc">paste an image url. leave blank for solid theme color.</div>
+     <div class="settings-card-desc">paste an image url to override the presets.</div>
      <div class="cloak-row">
       <input class="settings-input" id="custom-bg" placeholder="https://example.com/image.jpg">
       <button class="settings-btn" onclick="saveCustomBg()">save</button>
@@ -1347,6 +1377,26 @@ const themes={
  slate:{"--bg":"#12151a","--panel":"rgba(22,26,32,.9)","--green":"#a0b4c8","--border":"#2e3640"},
  ocean:{"--bg":"#0a1520","--panel":"rgba(12,24,36,.9)","--green":"#6ec9c0","--border":"#1e3a4a"}
 };
+const bgPresets={
+ none:null,
+ woods:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2400&q=90",
+ mist:"https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=2400&q=90",
+ night:"https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=2400&q=90",
+ mountains:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=90",
+ ocean:"https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=2400&q=90",
+ city:"https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2400&q=90",
+ aurora:"https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=2400&q=90",
+ desert:"https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=2400&q=90"
+};
+function applyBgLayer(url){
+ const el=document.querySelector(".background");
+ if(!el)return;
+ if(url){
+  el.style.background=`linear-gradient(120deg,rgba(5,12,8,.88),rgba(7,17,12,.72)), url("${url}") center/cover no-repeat`;
+ }else{
+  el.style.background=`linear-gradient(120deg,rgba(5,12,8,.96),rgba(7,17,12,.92))`;
+ }
+}
 function setTheme(name){
  const t=themes[name]||themes.default;
  Object.entries(t).forEach(([k,v])=>document.documentElement.style.setProperty(k,v));
@@ -1354,22 +1404,28 @@ function setTheme(name){
  document.querySelectorAll(".theme-swatch").forEach(s=>s.classList.toggle("active",s.dataset.theme===name));
  storage.set("zorun-theme",name);
 }
+function setBackground(key){
+ document.getElementById("custom-bg").value="";
+ storage.set("zorun-custom-bg","");
+ storage.set("zorun-bg-preset",key);
+ document.querySelectorAll(".bg-swatch").forEach(s=>s.classList.toggle("active",s.dataset.bg===key));
+ applyBgLayer(bgPresets[key]||null);
+}
 function saveCustomBg(){
  const url=document.getElementById("custom-bg").value.trim();
  if(url){
-  document.body.style.backgroundImage=`url(${url})`;
-  document.body.style.backgroundSize="cover";
-  document.body.style.backgroundPosition="center";
-  document.body.style.backgroundAttachment="fixed";
+  applyBgLayer(url);
   storage.set("zorun-custom-bg",url);
+  storage.set("zorun-bg-preset","custom");
+  document.querySelectorAll(".bg-swatch").forEach(s=>s.classList.remove("active"));
  }else clearCustomBg();
 }
 function clearCustomBg(){
  document.getElementById("custom-bg").value="";
- document.body.style.backgroundImage="";
  storage.set("zorun-custom-bg","");
- const theme=storage.get("zorun-theme")||"default";
- setTheme(theme);
+ const preset=storage.get("zorun-bg-preset")||"woods";
+ if(preset==="custom")setBackground("woods");
+ else setBackground(preset in bgPresets?preset:"woods");
 }
 function resetAllSettings(){
  if(!confirm("Reset all settings to defaults?"))return;
@@ -1379,7 +1435,7 @@ function resetAllSettings(){
  savePanicUrl();
  document.getElementById("close-protection").checked=false;
  toggleCloseProtection(false);
- clearCustomBg();
+ setBackground("woods");
  setTheme("default");
 }
 // Load saved settings
@@ -1399,10 +1455,14 @@ function resetAllSettings(){
  }
  const theme=storage.get("zorun-theme")||"default";
  setTheme(theme);
- const bg=storage.get("zorun-custom-bg");
- if(bg){
-  document.getElementById("custom-bg").value=bg;
-  saveCustomBg();
+ const custom=storage.get("zorun-custom-bg");
+ if(custom){
+  document.getElementById("custom-bg").value=custom;
+  applyBgLayer(custom);
+  document.querySelectorAll(".bg-swatch").forEach(s=>s.classList.remove("active"));
+ }else{
+  const preset=storage.get("zorun-bg-preset")||"woods";
+  setBackground(preset in bgPresets?preset:"woods");
  }
 })();
 </script>
