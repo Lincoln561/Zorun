@@ -814,6 +814,14 @@ const games=[
  ["Rooftop Snipers","🏙️","Two-player rooftop game","https://www.crazygames.com/game/rooftop-snipers",""]
 ];
 
+// Only these games load through the Scramjet proxy
+const PROXY_GAMES=new Set([
+ "2048","Basketball Stars","Moto X3M","Happy Wheels","Tiny Fishing","Paper.io 2",
+ "Geometry Dash","Madalin Stunt Cars 2","Cookie Clicker","Duck Life","Fireboy and Watergirl",
+ "1v1.LOL","Agar.io","Slither.io","World's Hardest Game","Crossy Road","Stack",
+ "Stickman Hook","Vex 7","Getaway Shootout","Rooftop Snipers"
+]);
+
 let filter="all";
 // Safe storage (avoids SecurityError in sandboxed contexts)
 const memoryStore={};
@@ -928,13 +936,15 @@ async function initScramjet(){
  }
 }
 
-function openGame(name,url,emoji="🎮"){
+async function openGame(name,url,emoji="🎮"){
  const player=document.getElementById("player");
  const loader=document.getElementById("game-loader");
  const fallback=document.getElementById("game-fallback");
  const bar=document.getElementById("loader-bar");
  const frame=document.getElementById("game-frame");
+ const stage=document.querySelector(".player-stage");
  currentGameUrl=url;
+ const useProxy=PROXY_GAMES.has(name);
 
  player.classList.add("active");
  document.body.style.overflow="hidden";
@@ -945,7 +955,7 @@ function openGame(name,url,emoji="🎮"){
  loader.classList.remove("hidden");
  fallback.classList.remove("show");
  bar.style.width="0%";
- frame.style.display="block";
+ frame.style.display=useProxy?"none":"block";
  frame.src="about:blank";
  if(activeSjFrame){
   try{activeSjFrame.remove()}catch(e){}
@@ -972,23 +982,55 @@ function openGame(name,url,emoji="🎮"){
   setTimeout(()=>loader.classList.add("hidden"),280);
  };
 
- // Games load directly (no proxy)
- setTimeout(()=>{frame.src=url},50);
- frame.onload=()=>{
-  try{
-   const loc=frame.contentWindow.location.href;
-   if(!loc||loc==="about:blank")return;
-  }catch(e){}
-  finishLoader();
- };
- loadWatchdog=setTimeout(()=>{
-  if(settled)return;
-  finishLoader();
-  try{
-   const loc=frame.contentWindow.location.href;
-   if(!loc||loc==="about:blank")showFallback();
-  }catch(e){}
- },8000);
+ if(useProxy){
+  const ok=await initScramjet();
+  if(ok&&sjController){
+   try{
+    if(bareConnection){
+     const wispUrl=(location.protocol==="https:"?"wss":"ws")+"://"+location.host+"/wisp/";
+     if((await bareConnection.getTransport())!=="/libcurl/index.mjs"){
+      await bareConnection.setTransport("/libcurl/index.mjs",[{websocket:wispUrl}]);
+     }
+    }
+    const sj=sjController.createFrame();
+    sj.frame.id="sj-game-frame";
+    sj.frame.style.cssText="position:absolute;inset:0;width:100%;height:100%;border:0;background:#000";
+    stage.appendChild(sj.frame);
+    activeSjFrame=sj.frame;
+    sj.go(url);
+    finishLoader();
+   }catch(err){
+    console.warn("Proxy failed, direct fallback",err);
+    frame.style.display="block";
+    frame.src=url;
+    frame.onload=()=>finishLoader();
+    loadWatchdog=setTimeout(()=>{if(!settled){finishLoader();showFallback()}},10000);
+   }
+  }else{
+   frame.style.display="block";
+   frame.src=url;
+   frame.onload=()=>finishLoader();
+   loadWatchdog=setTimeout(()=>{if(!settled){finishLoader();showFallback()}},8000);
+  }
+ }else{
+  // Direct embed (no proxy)
+  setTimeout(()=>{frame.src=url},50);
+  frame.onload=()=>{
+   try{
+    const loc=frame.contentWindow.location.href;
+    if(!loc||loc==="about:blank")return;
+   }catch(e){}
+   finishLoader();
+  };
+  loadWatchdog=setTimeout(()=>{
+   if(settled)return;
+   finishLoader();
+   try{
+    const loc=frame.contentWindow.location.href;
+    if(!loc||loc==="about:blank")showFallback();
+   }catch(e){}
+  },8000);
+ }
 
  document.getElementById("fallback-open").onclick=()=>{
   window.open(currentGameUrl,"_blank","noopener");
