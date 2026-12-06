@@ -33,33 +33,29 @@ button,input{font:inherit}
 button{cursor:pointer;color:inherit}
 .sidebar{
  position:fixed;left:14px;top:50%;transform:translateY(-50%);
- width:52px;
- background:rgba(10,16,13,.92);
- border:1px solid rgba(255,255,255,.06);
- border-radius:18px;
+ width:56px;
+ background:rgba(18,24,22,.94);
+ border:1px solid rgba(255,255,255,.05);
+ border-radius:28px;
  display:flex;flex-direction:column;align-items:center;
- padding:12px 0;gap:2px;z-index:30;
+ padding:14px 0;gap:6px;z-index:30;
  backdrop-filter:blur(20px);
- box-shadow:0 8px 32px rgba(0,0,0,.35);
-}
-.brand-icon{
- width:36px;height:36px;border-radius:11px;
- background:transparent;color:var(--green);
- display:grid;place-items:center;font-size:15px;font-weight:800;
- margin-bottom:8px;letter-spacing:-.5px;
+ box-shadow:0 10px 36px rgba(0,0,0,.4);
 }
 .nav-button{
- width:40px;height:40px;border:0;border-radius:12px;
- background:transparent;color:#7a8f80;font-size:18px;
- transition:.18s;display:grid;place-items:center;
+ width:42px;height:42px;border:0;border-radius:14px;
+ background:transparent;color:#7d9186;
+ transition:.18s;display:grid;place-items:center;padding:0;
 }
+.nav-button svg{width:22px;height:22px;display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav-button:hover{
  background:rgba(155,230,192,.08);color:#c5d9cc;
 }
 .nav-button.active{
- background:rgba(155,230,192,.14);color:var(--green);
+ background:rgba(155,230,192,.16);color:var(--green);
+ box-shadow:inset 0 0 0 1px rgba(155,230,192,.12);
 }
-.sidebar-bottom{margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.06);width:100%;display:flex;justify-content:center}
+.sidebar-bottom{margin-top:6px;padding-top:8px;border-top:1px solid rgba(255,255,255,.06);width:100%;display:flex;justify-content:center}
 main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
 .topbar{
  height:58px;display:flex;align-items:center;
@@ -83,42 +79,64 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
 .page.active{display:block}
 @keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 .hero{
- min-height:370px;display:flex;flex-direction:column;
+ min-height:auto;display:flex;flex-direction:column;
  align-items:center;justify-content:center;text-align:center;
- padding:40px 15px;
+ padding:48px 15px 20px;
 }
-.hero-tag{
- border:1px solid rgba(155,230,192,.2);
- color:var(--green);background:rgba(155,230,192,.07);
- padding:8px 13px;border-radius:30px;font-size:11px;
- letter-spacing:1.5px;margin-bottom:24px;
+.hero-tag{display:none}
+.hero h1{
+ font-size:clamp(36px,5.5vw,54px);letter-spacing:-1.5px;
+ font-weight:700;display:flex;justify-content:center;align-items:flex-end;
+ gap:1px;line-height:1;margin-bottom:18px;
+ filter:drop-shadow(0 0 22px rgba(255,255,255,.18));
 }
-.hero h1{font-size:clamp(52px,8vw,82px);letter-spacing:-5px}
-.hero h1 span{color:var(--green)}
-.hero p{color:#b1c2b7;margin:13px 0 28px;font-size:14px}
+.hero h1 .logo-letter{
+ display:inline-block;color:#f2f6f3;
+ text-shadow:0 0 16px rgba(255,255,255,.28);
+ transition:transform .25s ease;
+}
+.hero h1 .logo-letter:nth-child(1){transform:translateY(0)}
+.hero h1 .logo-letter:nth-child(2){transform:translateY(-8px);color:var(--green)}
+.hero h1 .logo-letter:nth-child(3){transform:translateY(4px)}
+.hero h1 .logo-letter:nth-child(4){transform:translateY(-6px)}
+.hero h1 .logo-letter:nth-child(5){transform:translateY(2px)}
+.hero h1:hover .logo-letter:nth-child(1){transform:translateY(-4px)}
+.hero h1:hover .logo-letter:nth-child(2){transform:translateY(-12px)}
+.hero h1:hover .logo-letter:nth-child(3){transform:translateY(0)}
+.hero h1:hover .logo-letter:nth-child(4){transform:translateY(-10px)}
+.hero h1:hover .logo-letter:nth-child(5){transform:translateY(-2px)}
+.hero p{display:none}
 .search-wrap{
- width:min(620px,100%);height:61px;display:flex;align-items:center;
- background:rgba(10,23,16,.88);border:1px solid rgba(155,230,192,.25);
- border-radius:17px;padding:6px 7px 6px 18px;
- box-shadow:0 15px 60px #0005;backdrop-filter:blur(20px);
+ width:min(420px,92%);height:46px;display:flex;align-items:center;
+ background:rgba(20,28,24,.55);border:1px solid rgba(155,230,192,.18);
+ border-radius:999px;padding:4px 5px 4px 16px;
+ box-shadow:0 10px 40px #0004;backdrop-filter:blur(16px);
 }
-.search-wrap:focus-within{border-color:var(--green)}
-.search-wrap .glass{font-size:21px;color:var(--green);margin-right:12px}
+.search-wrap:focus-within{border-color:rgba(155,230,192,.4)}
+.search-wrap .glass{font-size:15px;color:#9aafa3;margin-right:10px}
 .search-wrap input{
  flex:1;min-width:0;background:transparent;border:0;outline:0;
- color:white;font-size:14px;
+ color:white;font-size:13px;
 }
+.search-wrap input::placeholder{color:#8a9e92}
 .search-wrap button{
- height:46px;padding:0 19px;border:0;border-radius:12px;
- background:var(--green);color:#10251b;font-weight:700;
+ width:36px;height:36px;padding:0;border:0;border-radius:50%;
+ background:rgba(155,230,192,.2);color:var(--green);font-weight:700;font-size:14px;
+ display:grid;place-items:center;
 }
-.quick-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.search-wrap button:hover{background:rgba(155,230,192,.32)}
+.quick-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
 .quick-links button{
- padding:10px 15px;border:1px solid var(--border);
- background:rgba(10,23,16,.72);border-radius:12px;
- color:#d5e3da;font-size:12px;transition:.2s;
+ padding:7px 12px;border:1px solid rgba(155,230,192,.14);
+ background:rgba(16,24,20,.45);border-radius:999px;
+ color:#c5d6cb;font-size:11px;transition:.2s;
 }
-.quick-links button:hover{border-color:var(--green);color:var(--green)}
+.quick-links button:hover{border-color:rgba(155,230,192,.35);color:var(--green);background:rgba(155,230,192,.08)}
+#home .section{margin-top:8px;margin-bottom:22px}
+#home .section-heading{display:none}
+#home .widgets{max-width:720px;margin:0 auto}
+#home .widget{padding:14px 16px}
+#home .widget-value{font-size:22px}
 .section{max-width:1200px;margin:0 auto 35px}
 .section-heading{
  display:flex;justify-content:space-between;align-items:center;
@@ -135,7 +153,7 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
 .widget-label{font-size:11px;color:var(--muted);margin-bottom:15px}
 .widget-value{font-size:27px;font-weight:700}
 .widget-subtitle{font-size:12px;color:#a9bdb0;margin-top:8px}
-.home-games{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.home-games{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
 .mini-game{
  padding:17px;border:1px solid var(--border);
  border-radius:15px;background:var(--panel);cursor:pointer;
@@ -161,44 +179,48 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
 }
 .filter-button.active{background:rgba(155,230,192,.14);color:var(--green);border-color:#9be6c066}
 .games-grid{
- display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
- gap:15px;
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+ gap:12px;
 }
 .game-card{
- overflow:hidden;border:1px solid var(--border);
- background:rgba(12,25,17,.91);border-radius:16px;
- transition:.2s;min-width:0;
+ position:relative;overflow:hidden;border:0;
+ background:#1a1a1a;border-radius:14px;
+ transition:.18s transform,.18s box-shadow;min-width:0;
+ cursor:pointer;aspect-ratio:1/1;
+ box-shadow:0 4px 18px rgba(0,0,0,.35);
 }
-.game-card:hover{transform:translateY(-4px);border-color:#9be6c077}
+.game-card:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 10px 28px rgba(0,0,0,.45)}
 .game-image{
- height:130px;display:grid;place-items:center;
+ position:absolute;inset:0;
+ display:grid;place-items:center;
  background:radial-gradient(circle at 50% 30%,#3d6b4f 0%,#1a2f22 70%,#122018 100%);
- position:relative;overflow:hidden;
+ overflow:hidden;
 }
 .game-image img{
- width:72px;height:72px;object-fit:contain;
- border-radius:16px;
- filter:drop-shadow(0 6px 16px rgba(0,0,0,.35));
+ width:100%;height:100%;object-fit:cover;
 }
 .game-image .emoji-fallback{
- font-size:52px;line-height:1;
+ font-size:56px;line-height:1;
  filter:drop-shadow(0 6px 16px rgba(0,0,0,.3));
 }
 .favorite{
- position:absolute;top:10px;right:10px;
- border:1px solid #ffffff20;background:#07120bbd;
- width:31px;height:31px;border-radius:10px;color:#c5d6ca;
+ position:absolute;top:8px;right:8px;z-index:3;
+ border:0;background:rgba(0,0,0,.45);
+ width:28px;height:28px;border-radius:8px;color:#ddd;
+ backdrop-filter:blur(6px);
 }
 .favorite.saved{color:var(--green)}
-.game-info{padding:14px}
-.game-info h3{font-size:14px;margin-bottom:7px}
-.game-info p{font-size:11px;color:var(--muted);min-height:30px;line-height:1.5}
-.play-button{
- margin-top:13px;width:100%;padding:10px;border:1px solid #9be6c033;
- background:rgba(155,230,192,.1);border-radius:10px;
- color:var(--green);font-size:12px;
+.game-info{
+ position:absolute;left:0;right:0;bottom:0;z-index:2;
+ padding:28px 10px 10px;
+ background:linear-gradient(transparent,rgba(0,0,0,.88) 55%);
 }
-.play-button:hover{background:rgba(155,230,192,.2)}
+.game-info h3{
+ font-size:13px;font-weight:700;margin:0;
+ color:#fff;text-transform:lowercase;letter-spacing:.2px;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.game-info p,.play-button{display:none!important}
 #player{
  display:none;
  position:fixed;inset:0;z-index:100;
@@ -281,28 +303,158 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
 .fallback-secondary{
  margin-top:12px;background:none;border:0;color:var(--muted);font-size:12px;
 }
-.browser-box{
- background:var(--panel);border:1px solid var(--border);
- border-radius:18px;overflow:hidden;
+
+.browser-loading{
+ position:fixed;inset:0;z-index:80;display:none;
+ align-items:center;justify-content:center;
+ background:rgba(5,10,8,.92);backdrop-filter:blur(8px);
 }
+.browser-loading.show{display:flex}
+.browser-load-card{
+ width:min(300px,90vw);padding:28px 26px 22px;
+ background:rgba(12,22,18,.95);border:1px solid rgba(155,230,192,.18);
+ border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.5);
+ text-align:center;
+}
+.browser-load-spinner{
+ width:36px;height:36px;margin:0 auto 16px;
+ border:2.5px solid rgba(155,230,192,.15);
+ border-top-color:var(--green);border-radius:50%;
+ animation:blspin .8s linear infinite;
+}
+@keyframes blspin{to{transform:rotate(360deg)}}
+.browser-load-brand{
+ font-size:15px;font-weight:600;color:var(--green);
+ letter-spacing:.12em;margin-bottom:18px;
+}
+.browser-load-steps{text-align:left;display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.browser-load-step{
+ display:flex;align-items:center;gap:10px;
+ font-size:12px;color:#8a9e92;
+}
+.browser-load-step .dot{
+ width:16px;height:16px;border-radius:50%;flex-shrink:0;
+ border:1.5px solid rgba(155,230,192,.25);
+ display:grid;place-items:center;font-size:9px;color:transparent;
+}
+.browser-load-step.active{color:#c5d6cb}
+.browser-load-step.active .dot{border-color:var(--green);box-shadow:0 0 0 3px rgba(155,230,192,.08)}
+.browser-load-step.done{color:#9aafa3}
+.browser-load-step.done .dot{
+ background:rgba(155,230,192,.15);border-color:var(--green);color:var(--green);
+}
+.browser-load-bar{
+ height:2px;background:rgba(155,230,192,.12);border-radius:2px;overflow:hidden;
+}
+.browser-load-bar i{
+ display:block;height:100%;width:0%;background:var(--green);
+ transition:width .35s ease;
+}
+.browser-page-wrap{position:relative;min-height:calc(100vh - 120px)}
+.browser-landing{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ min-height:calc(100vh - 140px);text-align:center;padding:20px 16px 40px;
+}
+.browser-landing.hidden{display:none}
+.browser-logo{
+ font-size:clamp(28px,4vw,40px);font-weight:600;letter-spacing:.35em;
+ color:rgba(220,235,225,.88);margin-bottom:28px;
+ text-shadow:0 0 24px rgba(155,230,192,.2);
+}
+.browser-logo span{color:var(--green);letter-spacing:.35em}
+.browser-search-row{
+ width:min(480px,92%);height:46px;display:flex;align-items:center;
+ background:rgba(22,30,26,.5);border:1px solid rgba(155,230,192,.16);
+ border-radius:999px;padding:4px 6px 4px 16px;backdrop-filter:blur(14px);
+}
+.browser-search-row:focus-within{border-color:rgba(155,230,192,.35)}
+.browser-search-row .b-glass{color:#8a9e92;margin-right:10px;font-size:15px}
+.browser-search-row input{
+ flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font-size:13px;
+}
+.browser-search-row input::placeholder{color:#7d9186}
+.browser-search-row .b-engine{
+ border:0;background:transparent;color:#8a9e92;font-size:11px;padding:0 10px;cursor:default;
+}
+.browser-shortcuts{
+ display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin-top:36px;
+}
+.browser-shortcut{
+ display:flex;flex-direction:column;align-items:center;gap:8px;
+ background:none;border:0;color:#9aafa3;font-size:11px;cursor:pointer;
+ transition:.18s color,.18s transform;
+}
+.browser-shortcut:hover{color:var(--green);transform:translateY(-2px)}
+.browser-shortcut .sc-icon{
+ width:42px;height:42px;border-radius:12px;
+ background:rgba(20,28,24,.45);border:1px solid rgba(155,230,192,.1);
+ display:grid;place-items:center;font-size:18px;
+}
+.browser-view-wrap{display:none;flex-direction:column;height:calc(100vh - 100px)}
+.browser-view-wrap.active{display:flex}
 .browser-toolbar{
- display:flex;gap:8px;align-items:center;padding:12px;
- border-bottom:1px solid var(--border);
+ display:flex;gap:8px;align-items:center;padding:10px 12px;
+ background:rgba(12,18,15,.9);border:1px solid var(--border);border-radius:14px;margin-bottom:10px;
 }
 .browser-toolbar button{
- width:37px;height:37px;border:1px solid var(--border);
- border-radius:10px;background:#1b2b21;
+ width:36px;height:36px;border:1px solid var(--border);
+ border-radius:10px;background:#1b2b21;color:#c5d6cb;
 }
-.browser-toolbar form{display:flex;flex:1;gap:8px;min-width:0}
-.browser-toolbar input{min-width:0}
+.browser-toolbar button:hover{border-color:var(--green);color:var(--green)}
+.browser-toolbar form{display:flex;flex:1;gap:8px;min-width:0;align-items:center}
+.browser-toolbar input{
+ flex:1;min-width:0;height:36px;border-radius:10px;border:1px solid var(--border);
+ background:rgba(8,16,12,.8);color:#fff;padding:0 12px;outline:none;font-size:13px;
+}
 .browser-toolbar form button{
- width:auto;padding:0 15px;color:#10251b;background:var(--green);
+ width:auto;padding:0 14px;color:#10251b;background:var(--green);
  border:0;font-size:12px;font-weight:bold;
 }
-.browser-viewport{position:relative;width:100%;height:70vh;background:#111;overflow:hidden}
+.browser-viewport{position:relative;flex:1;width:100%;min-height:0;background:#111;overflow:hidden;border-radius:14px;border:1px solid var(--border)}
 .browser-frame{width:100%;height:100%;border:0;background:#fff}
 #sj-browser-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
-.browser-message{padding:12px 17px;color:var(--muted);font-size:11px;border-top:1px solid var(--border)}
+
+/* AI chat */
+.ai-layout{display:flex;height:calc(100vh - 90px);gap:0;min-height:480px;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:rgba(10,16,13,.55)}
+.ai-sidebar{width:240px;flex-shrink:0;background:rgba(8,14,11,.9);border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;padding:14px}
+.ai-new{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid rgba(155,230,192,.2);background:rgba(155,230,192,.06);color:var(--green);font-size:13px;font-weight:600;margin-bottom:18px}
+.ai-new:hover{background:rgba(155,230,192,.12)}
+.ai-recent-label{font-size:10px;letter-spacing:1px;color:#6d8276;margin:0 4px 8px;font-weight:600}
+.ai-chat-list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.ai-chat-item{text-align:left;padding:10px 12px;border-radius:10px;border:0;background:transparent;color:#9aafa3;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-chat-item:hover,.ai-chat-item.active{background:rgba(155,230,192,.08);color:#d5e3da}
+.ai-empty-recent{font-size:12px;color:#5e7266;padding:8px 4px;line-height:1.4}
+.ai-main{flex:1;display:flex;flex-direction:column;position:relative;min-width:0}
+.ai-main-top{padding:14px 18px;font-size:13px;color:#8a9e92}
+.ai-hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.ai-hero-icon{width:52px;height:52px;border-radius:16px;background:rgba(12,22,18,.9);border:1px solid rgba(155,230,192,.15);display:grid;place-items:center;margin-bottom:14px;color:var(--green)}
+.ai-hero-icon svg{width:24px;height:24px}
+.ai-hero-kicker{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:600;margin-bottom:8px}
+.ai-hero h2{font-size:clamp(22px,3vw,30px);font-weight:600;color:#f0f5f2;margin-bottom:10px}
+.ai-hero p{font-size:13px;color:#8a9e92;max-width:380px;line-height:1.5}
+.ai-messages{flex:1;overflow:auto;padding:20px 22px 12px;display:none;flex-direction:column;gap:14px}
+.ai-messages.active{display:flex}
+.ai-msg{max-width:min(640px,92%);padding:12px 14px;border-radius:14px;font-size:13px;line-height:1.55;white-space:pre-wrap}
+.ai-msg.user{align-self:flex-end;background:rgba(155,230,192,.12);color:#e8f6ee;border:1px solid rgba(155,230,192,.15)}
+.ai-msg.bot{align-self:flex-start;background:rgba(16,24,20,.75);color:#d5e3da;border:1px solid rgba(255,255,255,.06)}
+.ai-msg.bot.pending{opacity:.7}
+.ai-composer-wrap{padding:12px 18px 16px}
+.ai-composer{
+ display:flex;align-items:center;gap:10px;max-width:720px;margin:0 auto;
+ background:rgba(12,18,15,.88);border:1px solid rgba(155,230,192,.16);
+ border-radius:999px;padding:8px 10px 8px 16px;backdrop-filter:blur(12px);
+}
+.ai-composer input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font-size:13px}
+.ai-composer input::placeholder{color:#7d9186}
+.ai-send{
+ width:36px;height:36px;border:0;border-radius:50%;
+ background:var(--green);color:#10251b;display:grid;place-items:center;font-size:16px;font-weight:700;
+}
+.ai-send:disabled{opacity:.5;cursor:default}
+.ai-disclaimer{text-align:center;font-size:10px;color:#5e7266;margin-top:8px}
+@media(max-width:800px){
+ .ai-sidebar{display:none}
+}
 /* Music app */
 .music-app{display:grid;grid-template-columns:220px 1fr 240px;gap:0;height:calc(100vh - 140px);min-height:520px;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:rgba(10,16,13,.95)}
 .music-sidebar{background:rgba(6,12,9,.95);border-right:1px solid var(--border);padding:16px 12px;overflow-y:auto}
@@ -456,12 +608,27 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
 <div class="background"></div>
 
 <aside class="sidebar">
- <button class="nav-button active" data-page="home" title="Home">⌂</button>
- <button class="nav-button" data-page="games" title="Games">▦</button>
- <button class="nav-button" data-page="browser" title="Browser">◎</button>
- <button class="nav-button" data-page="music" title="Music">♪</button>
- <button class="nav-button" data-page="favorites" title="Favorites">☁</button>
- <button class="nav-button" data-page="settings" title="Settings" style="margin-top:6px">⚙</button>
+ <button class="nav-button active" data-page="home" title="Home" aria-label="Home">
+  <svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"/></svg>
+ </button>
+ <button class="nav-button" data-page="games" title="Games" aria-label="Games">
+  <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+ </button>
+ <button class="nav-button" data-page="browser" title="Browser" aria-label="Browser">
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
+ </button>
+ <button class="nav-button" data-page="favorites" title="Favorites" aria-label="Favorites">
+  <svg viewBox="0 0 24 24"><path d="M7 18c-2.5 0-4.5-1.8-4.5-4.2C2.5 10 5 7.5 8.5 6.5 9.8 4.8 11.2 4 12.5 4c1.8 0 3.2 1.4 3.8 3.2 2.8.6 4.7 2.8 4.7 5.4 0 2.8-2.3 5.4-5.5 5.4H7z"/></svg>
+ </button>
+ <button class="nav-button" data-page="music" title="Music" aria-label="Music">
+  <svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
+ </button>
+ <button class="nav-button" data-page="ai" title="AI" aria-label="AI">
+  <svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.8L18.5 9.5l-4.7 1.7L12 16l-1.8-4.8L5.5 9.5l4.7-1.7L12 3z"/><path d="M19 14l.9 2.2L22 17l-2.1.8L19 20l-.9-2.2L16 17l2.1-.8L19 14z"/></svg>
+ </button>
+ <button class="nav-button" data-page="settings" title="Settings" aria-label="Settings">
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+ </button>
 </aside>
 
 <main>
@@ -477,19 +644,19 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
 <section class="page active" id="home">
  <div class="hero">
   <div class="hero-tag">YOUR SPACE ON THE INTERNET</div>
-  <h1>Zo<span style="color:var(--green)">run</span></h1>
+  <h1 class="logo-wave" aria-label="Zorun"><span class="logo-letter">Z</span><span class="logo-letter">o</span><span class="logo-letter">r</span><span class="logo-letter">u</span><span class="logo-letter">n</span></h1>
   <p>A cleaner place to browse, play, and explore.</p>
   <form class="search-wrap" id="main-search">
    <span class="glass">⌕</span>
-   <input id="main-input" placeholder="Search the web or enter a URL..." autocomplete="off">
-   <button type="submit">Search ↗</button>
+   <input id="main-input" placeholder="search the web or enter a url..." autocomplete="off">
+   <button type="submit" title="Search">→</button>
   </form>
   <div class="quick-links">
-   <button onclick="showPage('games')">🎮 Games</button>
-   <button onclick="showPage('browser')">🌐 Browser</button>
-   <button onclick="window.open('https://music.youtube.com/','_blank')">♫ Music</button>
-   <button onclick="window.open('https://drive.google.com/','_blank')">☁ Drive</button>
-   <button onclick="showPage('favorites')">♡ Favorites</button>
+   <button onclick="showPage('games')">games</button>
+   <button onclick="showPage('browser')">browser</button>
+   <button onclick="showPage('music')">music</button>
+   <button onclick="showPage('favorites')">favorites</button>
+   <button onclick="showPage('settings')">settings</button>
   </div>
  </div>
 
@@ -568,21 +735,50 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
 
 <!-- BROWSER -->
 <section class="page" id="browser">
- <div class="page-heading"><h1>Browser</h1><p>Open a website or search the web.</p></div>
- <div class="browser-box">
-  <div class="browser-toolbar">
-   <button onclick="browserBack()" title="Back">←</button>
-   <button onclick="browserForward()" title="Forward">→</button>
-   <button onclick="browserReload()" title="Reload">↻</button>
-   <form id="browser-form">
-    <input class="browser-input" id="browser-address" placeholder="Enter a URL or search..." autocomplete="off">
-    <button type="submit">Go</button>
+ <div class="browser-page-wrap">
+  <div class="browser-loading" id="browser-loading">
+   <div class="browser-load-card">
+    <div class="browser-load-spinner"></div>
+    <div class="browser-load-brand">zorun</div>
+    <div class="browser-load-steps">
+     <div class="browser-load-step" id="bl-step-1"><span class="dot">✓</span> Registering service worker</div>
+     <div class="browser-load-step" id="bl-step-2"><span class="dot">✓</span> Loading browse engine</div>
+     <div class="browser-load-step" id="bl-step-3"><span class="dot">✓</span> Opening transport</div>
+    </div>
+    <div class="browser-load-bar"><i id="browser-load-bar"></i></div>
+   </div>
+  </div>
+  <div class="browser-landing" id="browser-landing">
+   <div class="browser-logo">zo<span>run</span></div>
+   <form class="browser-search-row" id="browser-landing-form">
+    <span class="b-glass">⌕</span>
+    <input id="browser-landing-input" placeholder="enter url..." autocomplete="off">
+    <span class="b-engine">search</span>
    </form>
+   <div class="browser-shortcuts">
+    <button type="button" class="browser-shortcut" onclick="browserGo('https://www.youtube.com')"><span class="sc-icon">▶</span>youtube</button>
+    <button type="button" class="browser-shortcut" onclick="browserGo('https://github.com')"><span class="sc-icon">⌥</span>github</button>
+    <button type="button" class="browser-shortcut" onclick="browserGo('https://discord.com')"><span class="sc-icon">☺</span>discord</button>
+    <button type="button" class="browser-shortcut" onclick="browserGo('https://x.com')"><span class="sc-icon">𝕏</span>twitter</button>
+    <button type="button" class="browser-shortcut" onclick="browserGo('https://www.reddit.com')"><span class="sc-icon">◉</span>reddit</button>
+    <button type="button" class="browser-shortcut" onclick="browserGo('https://www.instagram.com')"><span class="sc-icon">◎</span>instagram</button>
+   </div>
   </div>
-  <div class="browser-viewport" id="browser-viewport">
-   <iframe class="browser-frame" id="browser-frame" src="about:blank" title="Browser window"></iframe>
+  <div class="browser-view-wrap" id="browser-view-wrap">
+   <div class="browser-toolbar">
+    <button type="button" onclick="browserShowLanding()" title="Home">⌂</button>
+    <button type="button" onclick="browserBack()" title="Back">←</button>
+    <button type="button" onclick="browserForward()" title="Forward">→</button>
+    <button type="button" onclick="browserReload()" title="Reload">↻</button>
+    <form id="browser-form">
+     <input class="browser-input" id="browser-address" placeholder="enter url..." autocomplete="off">
+     <button type="submit">Go</button>
+    </form>
+   </div>
+   <div class="browser-viewport" id="browser-viewport">
+    <iframe class="browser-frame" id="browser-frame" src="about:blank" title="Browser window"></iframe>
+   </div>
   </div>
-  <div class="browser-message">Sites load through your proxy when available. If something fails, try a different URL.</div>
  </div>
 </section>
 
@@ -668,6 +864,40 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
   <div class="mp-right">
    <button title="Volume">🔊</button>
    <div class="mp-vol"><div class="mp-vol-fill"></div></div>
+  </div>
+ </div>
+</section>
+
+
+<!-- AI -->
+<section class="page" id="ai">
+ <div class="ai-layout">
+  <aside class="ai-sidebar">
+   <button type="button" class="ai-new" id="ai-new-chat">+ New chat</button>
+   <div class="ai-recent-label">RECENT</div>
+   <div class="ai-chat-list" id="ai-chat-list">
+    <div class="ai-empty-recent" id="ai-empty-recent">Your conversations will show up here.</div>
+   </div>
+   <div style="font-size:10px;color:#5e7266;margin-top:10px;line-height:1.4">Your chats stay in this browser.</div>
+  </aside>
+  <div class="ai-main">
+   <div class="ai-main-top" id="ai-main-top">New chat</div>
+   <div class="ai-hero" id="ai-hero">
+    <div class="ai-hero-icon">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.8 4.8L18.5 9.5l-4.7 1.7L12 16l-1.8-4.8L5.5 9.5l4.7-1.7L12 3z"/></svg>
+    </div>
+    <div class="ai-hero-kicker">ZORUN AI</div>
+    <h2>What can I help with?</h2>
+    <p>Ask anything, work through a problem, or brainstorm ideas.</p>
+   </div>
+   <div class="ai-messages" id="ai-messages"></div>
+   <div class="ai-composer-wrap">
+    <form class="ai-composer" id="ai-form">
+     <input id="ai-input" placeholder="Ask anything..." autocomplete="off">
+     <button class="ai-send" type="submit" title="Send">→</button>
+    </form>
+    <div class="ai-disclaimer">AI can make mistakes. Chats are stored only on this device.</div>
+   </div>
   </div>
  </div>
 </section>
@@ -813,18 +1043,18 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
 <script>
 const games=[
  // [name, emoji, description, url, icon (optional)]
- ["Drive Mad","🚗","Driving and physics game","https://www.drivemad.com/",""],
- ["Slope","🟢","Fast-paced 3D ball game","https://slopegame.io/",""],
- ["Shell Shockers","🥚","Multiplayer egg shooter","https://shellshock.io/",""],
- ["Retro Bowl","🏈","Retro-style football game","https://retrobowl.me/",""],
- ["Moto X3M","🏍️","Motorbike stunt racing","https://www.coolmathgames.com/0-moto-x3m",""],
- ["Run 3","🏃","Run through space tunnels","https://run3.io/",""],
- ["Drift Hunters","🏎️","3D drifting simulator","https://drifthunters.com/",""],
- ["Cookie Clicker","🍪","Build a cookie empire","https://orteil.dashnet.org/cookieclicker/",""],
- ["Duck Life","🦆","Train and race your duck","https://www.coolmathgames.com/0-duck-life",""],
- ["Bloxd.io","🧱","Block-building multiplayer game","https://bloxd.io/",""],
- ["Snow Rider 3D","⛷️","Snowboarding obstacle game","https://snowrider3d.com/",""],
- ["World's Hardest Game","🔴","Challenging maze game","https://www.coolmathgames.com/0-worlds-hardest-game",""]
+ ["Drive Mad","🚗","Driving and physics game","https://www.drivemad.com/","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4822600/30193d62db95c451732466859cf8d18f5fa85fba/capsule_616x353.jpg"],
+ ["Slope","🟢","Fast-paced 3D ball game","https://slopegame.io/","https://slopegame.io/upload/imgs/slope-game1.png"],
+ ["Shell Shockers","🥚","Multiplayer egg shooter","https://shellshock.io/","https://www.shellshock.io/img/previewImage_shellShockers.webp"],
+ ["Retro Bowl","🏈","Retro-style football game","https://retrobowl.me/","https://retrobowl.me/og-image.jpg"],
+ ["Moto X3M","🏍️","Motorbike stunt racing","https://www.coolmathgames.com/0-moto-x3m","https://www.coolmathgames.com/sites/default/files/MotoX3M_OG-logo.jpg"],
+ ["Run 3","🏃","Run through space tunnels","https://run3.io/","https://www.coolmathgames.com/sites/default/files/Run3_OG-logo.jpg"],
+ ["Drift Hunters","🏎️","3D drifting simulator","https://drifthunters.com/","https://www.drifted.com/wp-content/uploads/2023/08/drift-hunters-570.jpg"],
+ ["Cookie Clicker","🍪","Build a cookie empire","https://orteil.dashnet.org/cookieclicker/","https://orteil.dashnet.org/cookieclicker/img/perfectCookie.png"],
+ ["Duck Life","🦆","Train and race your duck","https://www.coolmathgames.com/0-duck-life","https://www.coolmathgames.com/sites/default/files/DuckLife_OG-logo.jpg"],
+ ["Bloxd.io","🧱","Block-building multiplayer game","https://bloxd.io/","https://bloxd.io/textures/miscImages/bloxd_io_free_online_games.jpg"],
+ ["Snow Rider 3D","⛷️","Snowboarding obstacle game","https://snowrider3d.com/","https://snowrider3d.com/data/image/game/snow-rider-3d/snow-rider-3d.webp"],
+ ["World's Hardest Game","🔴","Challenging maze game","https://www.coolmathgames.com/0-worlds-hardest-game","https://www.coolmathgames.com/sites/default/files/WorldsHardestGame_OG-logo.jpg"]
 ];
 
 // Only these remaining games load through the Scramjet proxy
@@ -865,19 +1095,14 @@ document.querySelectorAll(".nav-button[data-page]").forEach(b=>{
 function makeCard(game){
  const [name,emoji,description,url,icon]=game;
  const saved=favorites.includes(name);
+ const safeName=name.replace(/'/g,"\\'");
  const iconHtml = icon
-  ? `<img src="${icon}" alt="${name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-     <span class="emoji-fallback" style="display:none">${emoji}</span>`
+  ? `<img src="${icon}" alt="${name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="emoji-fallback" style="display:none">${emoji}</span>`
   : `<span class="emoji-fallback">${emoji}</span>`;
- return `<article class="game-card">
-  <div class="game-image">
-   ${iconHtml}
-   <button class="favorite ${saved?"saved":""}" aria-label="Toggle favorite" onclick="toggleFavorite('${name.replace(/'/g,"\\'")}')">${saved?"♥":"♡"}</button>
-  </div>
-  <div class="game-info">
-   <h3>${name}</h3><p>${description}</p>
-   <button class="play-button" onclick="openGame('${name.replace(/'/g,"\\'")}','${url}','${emoji}')">Play Game</button>
-  </div>
+ return `<article class="game-card" onclick="openGame('${safeName}','${url}','${emoji}')" title="Play ${name}">
+  <div class="game-image">${iconHtml}</div>
+  <button class="favorite ${saved?"saved":""}" aria-label="Toggle favorite" onclick="event.stopPropagation();toggleFavorite('${safeName}')">${saved?"♥":"♡"}</button>
+  <div class="game-info"><h3>${name}</h3></div>
  </article>`;
 }
 function renderGames(){
@@ -1104,10 +1329,38 @@ document.getElementById("main-search").addEventListener("submit",e=>{
 let browserSjFrame=null;
 let browserSjApi=null;
 
+function showBrowserLoading(){
+ const el=document.getElementById("browser-loading");
+ el.classList.add("show");
+ ["bl-step-1","bl-step-2","bl-step-3"].forEach(id=>{
+  const s=document.getElementById(id);s.classList.remove("done","active");
+ });
+ document.getElementById("browser-load-bar").style.width="8%";
+}
+function setBrowserLoadStep(n){
+ const bar=document.getElementById("browser-load-bar");
+ for(let i=1;i<=3;i++){
+  const s=document.getElementById("bl-step-"+i);
+  s.classList.remove("active","done");
+  if(i<n)s.classList.add("done");
+  else if(i===n)s.classList.add("active");
+ }
+ bar.style.width=(n*30+5)+"%";
+}
+function hideBrowserLoading(){
+ document.getElementById("browser-load-bar").style.width="100%";
+ setTimeout(()=>document.getElementById("browser-loading").classList.remove("show"),280);
+}
 async function browserGo(value,add=true){
  const url=searchUrl(value);
  if(!url)return;
+ document.getElementById("browser-landing").classList.add("hidden");
+ document.getElementById("browser-view-wrap").classList.add("active");
  document.getElementById("browser-address").value=url;
+ showBrowserLoading();
+ setBrowserLoadStep(1);
+ await new Promise(r=>setTimeout(r,280));
+ setBrowserLoadStep(2);
  if(add){
   browserHistory=browserHistory.slice(0,browserIndex+1);
   browserHistory.push(url);browserIndex++;
@@ -1137,7 +1390,9 @@ async function browserGo(value,add=true){
    viewport.appendChild(sj.frame);
    browserSjFrame=sj.frame;
    browserSjApi=sj;
+   setBrowserLoadStep(3);
    sj.go(url);
+   setTimeout(hideBrowserLoading,500);
    return;
   }catch(err){
    console.warn("Browser proxy failed",err);
@@ -1150,11 +1405,25 @@ async function browserGo(value,add=true){
   browserSjFrame=null;
   browserSjApi=null;
  }
+ setBrowserLoadStep(3);
  frame.src=url;
+ setTimeout(hideBrowserLoading,600);;
 }
 document.getElementById("browser-form").addEventListener("submit",e=>{
  e.preventDefault();browserGo(document.getElementById("browser-address").value);
 });
+document.getElementById("browser-landing-form").addEventListener("submit",e=>{
+ e.preventDefault();browserGo(document.getElementById("browser-landing-input").value);
+});
+function browserShowLanding(){
+ document.getElementById("browser-landing").classList.remove("hidden");
+ document.getElementById("browser-view-wrap").classList.remove("active");
+ const frame=document.getElementById("browser-frame");
+ frame.src="about:blank";
+ if(browserSjFrame){try{browserSjFrame.remove()}catch(e){} browserSjFrame=null;browserSjApi=null;}
+ document.querySelectorAll("#sj-browser-frame").forEach(el=>el.remove());
+}
+
 function browserBack(){
  if(browserIndex>0){browserIndex--;browserGo(browserHistory[browserIndex],false)}
 }
@@ -1220,7 +1489,7 @@ async function getBattery(){
 getBattery();
 
 document.getElementById("popular-games").innerHTML=
- games.slice(0,4).map(g=>`<div class="mini-game" onclick="showPage('games')"><span>${g[1]}</span><h3>${g[0]}</h3></div>`).join("");
+ games.slice(0,4).map(makeCard).join("");
 renderGames();renderFavorites();
 
 /* ========== MUSIC ========== */
@@ -1465,6 +1734,118 @@ function resetAllSettings(){
   setBackground(preset in bgPresets?preset:"woods");
  }
 })();
+
+/* ========== AI CHAT ========== */
+let aiChats=[];
+let aiCurrentId=null;
+let aiBusy=false;
+function loadAiChats(){
+ try{aiChats=JSON.parse(storage.get("zorun-ai-chats")||"[]")}catch(e){aiChats=[]}
+ if(!Array.isArray(aiChats))aiChats=[];
+}
+function saveAiChats(){storage.set("zorun-ai-chats",JSON.stringify(aiChats))}
+function aiNewChat(){
+ aiCurrentId=null;
+ document.getElementById("ai-hero").style.display="flex";
+ const box=document.getElementById("ai-messages");
+ box.classList.remove("active");box.innerHTML="";
+ document.getElementById("ai-main-top").textContent="New chat";
+ document.getElementById("ai-input").value="";
+ renderAiList();
+}
+function renderAiList(){
+ const list=document.getElementById("ai-chat-list");
+ const empty=document.getElementById("ai-empty-recent");
+ if(!aiChats.length){
+  list.innerHTML="";
+  if(empty){empty.style.display="block";list.appendChild(empty)}
+  return;
+ }
+ list.innerHTML=aiChats.map(c=>`<button type="button" class="ai-chat-item ${c.id===aiCurrentId?"active":""}" data-id="${c.id}">${(c.title||"Chat").replace(/</g,"&lt;")}</button>`).join("");
+ list.querySelectorAll(".ai-chat-item").forEach(btn=>{
+  btn.onclick=()=>aiOpenChat(btn.dataset.id);
+ });
+}
+function aiOpenChat(id){
+ const chat=aiChats.find(c=>c.id===id);
+ if(!chat)return;
+ aiCurrentId=id;
+ document.getElementById("ai-hero").style.display="none";
+ document.getElementById("ai-main-top").textContent=chat.title||"Chat";
+ const box=document.getElementById("ai-messages");
+ box.classList.add("active");
+ box.innerHTML=chat.messages.map(m=>`<div class="ai-msg ${m.role==="user"?"user":"bot"}">${escapeHtml(m.content)}</div>`).join("");
+ box.scrollTop=box.scrollHeight;
+ renderAiList();
+}
+function escapeHtml(s){
+ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+async function aiSend(text){
+ text=(text||"").trim();
+ if(!text||aiBusy)return;
+ aiBusy=true;
+ document.querySelector("#ai-form .ai-send").disabled=true;
+ if(!aiCurrentId){
+  aiCurrentId="c"+Date.now();
+  aiChats.unshift({id:aiCurrentId,title:text.slice(0,42),messages:[]});
+ }
+ const chat=aiChats.find(c=>c.id===aiCurrentId);
+ chat.messages.push({role:"user",content:text});
+ document.getElementById("ai-hero").style.display="none";
+ const box=document.getElementById("ai-messages");
+ box.classList.add("active");
+ box.innerHTML=chat.messages.map(m=>`<div class="ai-msg ${m.role==="user"?"user":"bot"}">${escapeHtml(m.content)}</div>`).join("")+`<div class="ai-msg bot pending" id="ai-pending">Thinking…</div>`;
+ box.scrollTop=box.scrollHeight;
+ document.getElementById("ai-main-top").textContent=chat.title;
+ renderAiList();
+ saveAiChats();
+ let reply="";
+ try{
+  const okOrigin=location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1";
+  if(!okOrigin){
+   reply="Open Zorun from your deployed site (https://…), not a local file. AI needs a real webpage origin.";
+  }else{
+   if(!(window.puter&&puter.ai&&puter.ai.chat)){
+    await new Promise((resolve,reject)=>{
+     const s=document.createElement("script");
+     s.src="https://js.puter.com/v2/";
+     s.async=true;
+     s.onload=()=>resolve();
+     s.onerror=()=>reject(new Error("puter blocked"));
+     document.head.appendChild(s);
+     setTimeout(()=>reject(new Error("puter timeout")),12000);
+    }).catch(()=>{});
+    try{if(window.puter)puter.quiet=true}catch(e){}
+   }
+   if(window.puter&&puter.ai&&puter.ai.chat){
+    try{puter.quiet=true}catch(e){}
+    const res=await puter.ai.chat(text,{model:"gpt-4o-mini"});
+    reply=typeof res==="string"?res:(res?.message?.content||res?.toString?.()||String(res));
+   }else{
+    reply="AI helper could not start (blocked network or sandbox). Use Zorun on your Render/Netlify https link, not an iframe without permissions.";
+   }
+  }
+ }catch(err){
+  console.warn(err);
+  reply="Couldn't reach the AI service. Use your https site link and try again.";
+ }
+ chat.messages.push({role:"assistant",content:String(reply)});
+ saveAiChats();
+ box.innerHTML=chat.messages.map(m=>`<div class="ai-msg ${m.role==="user"?"user":"bot"}">${escapeHtml(m.content)}</div>`).join("");
+ box.scrollTop=box.scrollHeight;
+ aiBusy=false;
+ document.querySelector("#ai-form .ai-send").disabled=false;
+}
+document.getElementById("ai-form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const input=document.getElementById("ai-input");
+ const v=input.value;input.value="";
+ aiSend(v);
+});
+document.getElementById("ai-new-chat").addEventListener("click",aiNewChat);
+loadAiChats();renderAiList();
+
 </script>
 </body>
 </html>
