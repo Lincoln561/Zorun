@@ -9,7 +9,7 @@
 <script src="/scram/scramjet.all.js" defer></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{
+:root{--glass-alpha:.45;--glass-bg:rgba(12,16,14,var(--glass-alpha));--glass-border:rgba(255,255,255,.12);--glass-blur:18px;
  --green:#9be6c0;
  --bg:#0b100e;
  --panel:rgba(16,29,23,.88);
@@ -32,22 +32,23 @@ body{
 button,input{font:inherit}
 button{cursor:pointer;color:inherit}
 .sidebar{
- position:fixed;left:14px;top:50%;transform:translateY(-50%);
- width:56px;
+ position:fixed;left:12px;top:50%;transform:translateY(-50%);
+ width:44px;
  background:rgba(18,24,22,.94);
  border:1px solid rgba(255,255,255,.05);
- border-radius:28px;
+ border-radius:20px;
  display:flex;flex-direction:column;align-items:center;
- padding:14px 0;gap:6px;z-index:30;
+ padding:8px 0;gap:2px;z-index:30;
  backdrop-filter:blur(20px);
- box-shadow:0 10px 36px rgba(0,0,0,.4);
+ box-shadow:0 8px 28px rgba(0,0,0,.4);
+ max-height:min(520px,86vh);
 }
 .nav-button{
- width:42px;height:42px;border:0;border-radius:14px;
+ width:34px;height:34px;border:0;border-radius:11px;
  background:transparent;color:#7d9186;
  transition:.18s;display:grid;place-items:center;padding:0;
 }
-.nav-button svg{width:22px;height:22px;display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-button svg{width:18px;height:18px;display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav-button:hover{
  background:rgba(155,230,192,.08);color:#c5d9cc;
 }
@@ -55,8 +56,53 @@ button{cursor:pointer;color:inherit}
  background:rgba(155,230,192,.16);color:var(--green);
  box-shadow:inset 0 0 0 1px rgba(155,230,192,.12);
 }
-.sidebar-bottom{margin-top:6px;padding-top:8px;border-top:1px solid rgba(255,255,255,.06);width:100%;display:flex;justify-content:center}
+.sidebar-bottom{margin-top:4px;padding-top:6px;border-top:1px solid rgba(255,255,255,.06);width:100%;display:flex;justify-content:center}
 main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
+
+/* Custom font + cursor */
+html,body,button,input,select,textarea{
+ font-family:"Outfit",system-ui,-apple-system,sans-serif!important;
+}
+code,pre,.panic-key-display,.mono{
+ font-family:"JetBrains Mono",ui-monospace,monospace!important;
+}
+body,a,button,.game-card,.nav-button,.game-cat,.settings-btn{
+ cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%239BE6C0' stroke='%230a1a12' stroke-width='1.2' d='M4 3l8 17 2-7 7-2z'/%3E%3C/svg%3E") 4 2, crosshair;
+}
+input,textarea,select{cursor:text}
+
+/* Top-right cluster & bottom-right dock */
+.top-cluster{
+ position:fixed;top:18px;right:22px;z-index:40;
+ display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;
+}
+.top-cluster .status{margin:0}
+.weather-chip{
+ display:flex;align-items:center;gap:8px;
+ border:1px solid var(--border);border-radius:30px;
+ padding:9px 14px;color:#b8d5c5;font-size:12px;
+ background:rgba(9,21,14,.72);backdrop-filter:blur(10px);
+}
+.weather-chip .w-temp{font-weight:700;color:#e8f6ee}
+.weather-chip .w-desc{color:#8a9e92;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bottom-dock{
+ position:fixed;right:22px;bottom:18px;z-index:40;
+ display:flex;align-items:center;gap:10px;
+}
+.dock-chip{
+ min-width:110px;
+ border:1px solid var(--border);border-radius:16px;
+ padding:10px 14px;background:rgba(9,21,14,.8);
+ backdrop-filter:blur(12px);box-shadow:0 8px 28px rgba(0,0,0,.25);
+}
+.dock-chip .lbl{font-size:10px;letter-spacing:.6px;color:#6d8276;font-weight:600;margin-bottom:2px}
+.dock-chip .val{font-size:16px;font-weight:700;color:#eef6f0}
+.dock-chip .sub{font-size:10px;color:#8a9e92;margin-top:2px}
+@media(max-width:700px){
+ .top-cluster{top:10px;right:10px;left:70px}
+ .bottom-dock{right:10px;bottom:10px;flex-direction:column;align-items:stretch}
+}
+
 .topbar{
  height:58px;display:flex;align-items:center;
  justify-content:space-between;margin-bottom:35px;
@@ -99,8 +145,51 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
 .logo-wave.xmas-lights{padding:14px 10px 18px}
 .wordmark.xmas-lights span{position:relative;z-index:1}
 .browser-logo.xmas-lights span{position:relative;z-index:1}
+
+/* Glass only on Links (Xylora) tab */
+.xylora-panel{
+ background:rgba(12,16,14,var(--glass-alpha,.45))!important;
+ border:1px solid rgba(255,255,255,.12)!important;
+ backdrop-filter:blur(var(--glass-blur,18px)) saturate(140%)!important;
+ -webkit-backdrop-filter:blur(var(--glass-blur,18px)) saturate(140%)!important;
+}
+/* Remove blur everywhere else */
+.sidebar,
+.page-heading,
+.settings-layout,
+.settings-card,
+.settings-nav,
+.credits-card,
+.chat-app,
+.music-app,
+.ai-shell,
+.browser-landing,
+.browser-load-card,
+.browser-top,
+.browser-bar,
+.dock-chip,
+.weather-chip,
+.status,
+.toolbar,
+.search-wrap,
+.game-card,
+.sb-toolbar,
+.games-meta,
+.games-count{
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+ filter:none!important;
+}
+
+/* no green logo letters */
+.wordmark,.wordmark span,.browser-logo,.browser-logo span,
+.hero h1.logo-wave,.hero h1 .logo-letter,
+.browser-load-brand,.chat-brand.xmas-lights{
+ color:#f0f4f2!important;
+ -webkit-text-fill-color:#f0f4f2!important;
+}
 .wordmark{font-size:23px;font-weight:800;letter-spacing:-1px}
-.wordmark span{color:var(--green)}
+.wordmark span{color:inherit}
 .top-actions{display:flex;align-items:center;gap:10px}
 .status{
  border:1px solid var(--border);border-radius:30px;
@@ -134,7 +223,7 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
  transition:transform .25s ease;
 }
 .hero h1 .logo-letter:nth-child(1){transform:translateY(0)}
-.hero h1 .logo-letter:nth-child(2){transform:translateY(-8px);color:var(--green)}
+.hero h1 .logo-letter:nth-child(2){transform:translateY(-8px)}
 .hero h1 .logo-letter:nth-child(3){transform:translateY(4px)}
 .hero h1 .logo-letter:nth-child(4){transform:translateY(-6px)}
 .hero h1 .logo-letter:nth-child(5){transform:translateY(2px)}
@@ -172,7 +261,8 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
 .quick-links button:hover{border-color:rgba(155,230,192,.35);color:var(--green);background:rgba(155,230,192,.08)}
 #home .section{margin-top:8px;margin-bottom:22px}
 #home .section-heading{display:none}
-#home .widgets{max-width:720px;margin:0 auto}
+#home .widgets{display:none!important;}
+.widgets-old{max-width:720px;margin:0 auto}
 #home .widget{padding:14px 16px}
 #home .widget-value{font-size:22px}
 .section{max-width:1200px;margin:0 auto 35px}
@@ -217,6 +307,19 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
  color:#c8d9ce;font-size:12px;
 }
 .filter-button.active{background:rgba(155,230,192,.14);color:var(--green);border-color:#9be6c066}
+
+.games-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;flex-wrap:wrap}
+.games-count{font-size:13px;color:#9aafa3}
+.games-count strong{color:var(--green);font-weight:700}
+.game-cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.game-cat{
+ padding:8px 14px;border-radius:999px;border:1px solid rgba(155,230,192,.14);
+ background:rgba(12,22,16,.55);color:#c5d6cb;font-size:12px;font-weight:600;
+ cursor:pointer;transition:.15s;
+}
+.game-cat:hover{border-color:rgba(155,230,192,.35);color:var(--green)}
+.game-cat.active{background:rgba(155,230,192,.16);border-color:rgba(155,230,192,.4);color:var(--green)}
+
 .games-grid{
  display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
  gap:12px;
@@ -400,7 +503,7 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
  color:rgba(220,235,225,.88);margin-bottom:28px;
  text-shadow:0 0 24px rgba(155,230,192,.2);
 }
-.browser-logo span{color:var(--green);letter-spacing:.35em}
+.browser-logo span{color:inherit;letter-spacing:.35em}
 .browser-search-row{
  width:min(480px,92%);height:46px;display:flex;align-items:center;
  background:rgba(22,30,26,.5);border:1px solid rgba(155,230,192,.16);
@@ -700,6 +803,80 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
 .footer a:first-child{margin-left:0}
 .footer a:hover{text-decoration:underline!important}
 
+
+
+.xylora-panel{
+ max-width:720px;margin:10px auto 40px;padding:28px 32px 32px;
+ border-radius:20px;
+ background:rgba(12,16,14,.45);
+ border:1px solid rgba(255,255,255,.12);
+ backdrop-filter:blur(18px) saturate(140%);
+ -webkit-backdrop-filter:blur(18px) saturate(140%);
+ box-shadow:0 16px 48px rgba(0,0,0,.35);
+}
+.xylora-title{
+ font-size:42px;font-weight:800;letter-spacing:-1px;
+ color:#f2f5f3;margin:0 0 22px;
+}
+.xylora-list{display:flex;flex-direction:column;gap:10px}
+.xylora-list a{
+ color:#6ec8ff;font-size:15px;line-height:1.45;
+ text-decoration:underline;text-underline-offset:3px;
+ word-break:break-all;
+}
+.xylora-list a:hover{color:#a8e0ff}
+
+.links-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.link-card{
+ display:block;padding:16px 16px;border-radius:14px;text-decoration:none;
+ background:rgba(12,22,16,.75);border:1px solid rgba(155,230,192,.12);color:#e4efe8;
+ transition:.15s;
+}
+.link-card:hover{border-color:rgba(155,230,192,.35);transform:translateY(-2px)}
+.link-card h3{font-size:15px;font-weight:700;margin-bottom:4px;color:#eef6f0}
+.link-card p{font-size:12px;color:#8a9e92;line-height:1.4}
+
+.sb-toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;align-items:center}
+.sb-count{font-size:12px;color:#8a9e92;margin-bottom:12px}
+.sb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:14px}
+.sb-pad{
+ background:transparent;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px;
+ color:#e4efe8;font-size:11px;font-weight:600;text-align:center;
+}
+.sb-pad .sb-btn{
+ width:84px;height:84px;border-radius:50%;
+ background-image:url("https://cdn.jsdelivr.net/gh/genizy/soundboard@main/button.png");
+ background-size:cover;background-position:center;
+ box-shadow:0 0 0 3px var(--sb-color, #9be6c0), 0 8px 18px rgba(0,0,0,.35);
+ transition:transform .1s, filter .1s;
+}
+.sb-pad .sb-btn:hover{filter:brightness(1.08)}
+.sb-pad .sb-btn.pressed{
+ background-image:url("https://cdn.jsdelivr.net/gh/genizy/soundboard@main/button_pressed.png");
+ transform:scale(.94);
+}
+.sb-pad .sb-label{max-width:100px;line-height:1.25;color:#c5d6cb}
+
+.sb-pad{
+ aspect-ratio:1;border-radius:16px;border:1px solid rgba(155,230,192,.15);
+ background:linear-gradient(160deg,rgba(26,48,35,.9),rgba(10,18,14,.95));
+ color:#e4efe8;font-weight:700;font-size:13px;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:8px;transition:.12s;
+}
+.sb-pad:hover{border-color:var(--green);transform:scale(1.03)}
+.sb-pad:active{transform:scale(.97);background:rgba(155,230,192,.2)}
+.sb-pad span{font-size:28px}
+.credits-card{
+ max-width:560px;padding:22px;border-radius:16px;
+ background:rgba(12,22,16,.8);border:1px solid rgba(155,230,192,.12)
+}
+.credits-card h2{font-size:22px;color:var(--green);margin-bottom:8px}
+.credits-card>p{color:#9aafa3;font-size:13px;margin-bottom:16px;line-height:1.5}
+.credit-line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.06);font-size:13px}
+.credit-line strong{color:#d5e3da}
+.credit-line span{color:#8a9e92;text-align:right}
+.credit-note{margin-top:16px;font-size:11px;color:#6d8276;line-height:1.45}
+
 /* Settings layout */
 .settings-layout{display:flex;gap:0;min-height:70vh;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:var(--panel)}
 .settings-nav{width:180px;min-width:180px;background:rgba(8,16,12,.9);border-right:1px solid var(--border);padding:18px 12px;display:flex;flex-direction:column;gap:4px}
@@ -710,7 +887,7 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
 .settings-content{flex:1;padding:28px 32px;overflow-y:auto}
 .settings-panel{display:none}
 .settings-panel.active{display:block}
-.settings-panel h2{font-size:22px;font-weight:700;margin-bottom:22px;color:#eef6f0}
+.settings-panel h2{font-size:22px;font-weight:700;margin-bottom:22px;color:#eef6f0!important}
 .settings-card{background:rgba(12,22,16,.7);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:14px}
 .settings-card.row-between{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .settings-card-title{font-size:14px;font-weight:600;color:#e4efe8;margin-bottom:4px}
@@ -770,8 +947,8 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
  .topbar{margin-bottom:20px}
 }
 @media(max-width:430px){
- .sidebar{left:8px;width:48px;padding:10px 0}
- .nav-button{width:36px;height:36px;font-size:16px}
+ .sidebar{left:6px;width:40px;padding:6px 0}
+ .nav-button{width:30px;height:30px;font-size:14px}
  main{margin-left:64px}
  main{margin-left:72px;padding:13px 10px 30px}
  .brand-icon{width:39px;height:39px}
@@ -784,10 +961,37 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
  .game-info h3{font-size:12px}
  .game-info p{font-size:10px}
  .footer{flex-direction:column;gap:12px}
-}</style>
+}
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="background"></div>
+
+
+<div class="top-cluster">
+ <div class="status"><i></i> All systems go</div>
+ <div class="weather-chip" title="Local weather">
+  <span id="weather-icon">🌡️</span>
+  <span class="w-temp" id="temperature">--°</span>
+  <span class="w-desc" id="weather-description">…</span>
+ </div>
+</div>
+<div class="bottom-dock">
+ <div class="dock-chip">
+  <div class="lbl">LOCAL TIME</div>
+  <div class="val" id="clock">--:--</div>
+  <div class="sub" id="date">—</div>
+ </div>
+ <div class="dock-chip">
+  <div class="lbl">BATTERY</div>
+  <div class="val" id="battery">--%</div>
+  <div class="sub" id="battery-status">—</div>
+ </div>
+</div>
 
 <aside class="sidebar">
  <button class="nav-button active" data-page="home" title="Home" aria-label="Home">
@@ -811,6 +1015,12 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
  <button class="nav-button" data-page="ai" title="AI" aria-label="AI">
   <svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.8L18.5 9.5l-4.7 1.7L12 16l-1.8-4.8L5.5 9.5l4.7-1.7L12 3z"/><path d="M19 14l.9 2.2L22 17l-2.1.8L19 20l-.9-2.2L16 17l2.1-.8L19 14z"/></svg>
  </button>
+ <button class="nav-button" data-page="links" title="Links" aria-label="Links">
+  <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1.1l1.8-1.8a5 5 0 0 0-7.1-7.1L10.5 5.5"/><path d="M14 11a5 5 0 0 0-7.1-.1L5.1 12.7a5 5 0 0 0 7.1 7.1l1.3-1.3"/></svg>
+ </button>
+ <button class="nav-button" data-page="soundboard" title="Soundboard" aria-label="Soundboard">
+  <svg viewBox="0 0 24 24"><path d="M4 10v4"/><path d="M8 7v10"/><path d="M12 4v16"/><path d="M16 7v10"/><path d="M20 10v4"/></svg>
+ </button>
  <button class="nav-button" data-page="settings" title="Settings" aria-label="Settings">
   <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
  </button>
@@ -820,7 +1030,6 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
 <header class="topbar">
  <div class="wordmark xmas-lights"><svg class="xmas-wire xmas-wire-back" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path class="wire" d="M2 30 C 20 12, 38 50, 58 28 S 95 8, 115 32 S 150 54, 175 26 S 196 16, 200 22"/><circle class="bulb" cx="12" cy="22" r="3.3" fill="#ff3b3b"/><circle class="bulb" cx="48" cy="40" r="3.3" fill="#3dff6c"/><circle class="bulb" cx="90" cy="16" r="3.3" fill="#5cc8ff"/><circle class="bulb" cx="130" cy="44" r="3.3" fill="#ffe14a"/><circle class="bulb" cx="168" cy="30" r="3.3" fill="#ff3b3b"/></svg><svg class="xmas-wire xmas-wire-front" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path class="wire" d="M30 18 C 42 8, 52 22, 62 30" opacity=".95"/><path class="wire" d="M100 20 C 112 34, 122 40, 135 36" opacity=".95"/><path class="wire" d="M155 40 C 165 30, 175 20, 188 18" opacity=".95"/><circle class="bulb" cx="32" cy="14" r="3.4" fill="#ffe14a"/><circle class="bulb" cx="62" cy="30" r="3.4" fill="#5cc8ff"/><circle class="bulb" cx="110" cy="28" r="3.4" fill="#ff3b3b"/><circle class="bulb" cx="140" cy="36" r="3.4" fill="#3dff6c"/><circle class="bulb" cx="182" cy="18" r="3.4" fill="#ffe14a"/></svg>Zo<span>run</span></div>
  <div class="top-actions">
-  <div class="status"><i></i> All systems go</div>
   <button class="icon-btn" onclick="showPage('settings')">⚙</button>
  </div>
 </header>
@@ -849,23 +1058,7 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
   <div class="section-heading">
    <div><h2>Dashboard</h2><p>Your local information</p></div>
   </div>
-  <div class="widgets">
-   <div class="widget">
-    <div class="widget-label">◷ LOCAL TIME</div>
-    <div class="widget-value" id="clock">--:--</div>
-    <div class="widget-subtitle" id="date">Loading date...</div>
-   </div>
-   <div class="widget">
-    <div class="widget-label">☀ LOCAL WEATHER</div>
-    <div class="widget-value"><span id="weather-icon">🌡️</span> <span id="temperature">--°</span></div>
-    <div class="widget-subtitle" id="weather-description">Getting weather...</div>
-   </div>
-   <div class="widget">
-    <div class="widget-label">▰ BATTERY</div>
-    <div class="widget-value" id="battery">--%</div>
-    <div class="widget-subtitle" id="battery-status">Checking battery...</div>
-   </div>
-  </div>
+  <!-- widgets moved to fixed dock -->
  </div>
 
  <div class="section">
@@ -882,8 +1075,23 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
  <div class="page-heading"><h1>Game Library</h1><p>Jump into something.</p></div>
  <div class="toolbar">
   <input class="game-search" id="game-search" placeholder="⌕ Search games..." oninput="renderGames()">
-  <button class="filter-button active" data-filter="all" onclick="setFilter('all',this)">All games</button>
-  <button class="filter-button" data-filter="favorites" onclick="setFilter('favorites',this)">♡ Favorites</button>
+ </div>
+ <div class="game-cats" id="game-cats">
+  <button type="button" class="game-cat active" data-cat="all" onclick="setGameCat('all',this)">All</button>
+  <button type="button" class="game-cat" data-cat="favorites" onclick="setGameCat('favorites',this)">♡ Favorites</button>
+  <button type="button" class="game-cat" data-cat="popular" onclick="setGameCat('popular',this)">Popular</button>
+  <button type="button" class="game-cat" data-cat="mario" onclick="setGameCat('mario',this)">Mario</button>
+  <button type="button" class="game-cat" data-cat="sonic" onclick="setGameCat('sonic',this)">Sonic</button>
+  <button type="button" class="game-cat" data-cat="pokemon" onclick="setGameCat('pokemon',this)">Pokémon</button>
+  <button type="button" class="game-cat" data-cat="vex" onclick="setGameCat('vex',this)">Vex</button>
+  <button type="button" class="game-cat" data-cat="papas" onclick="setGameCat('papas',this)">Papa's</button>
+  <button type="button" class="game-cat" data-cat="run" onclick="setGameCat('run',this)">Run / Slope</button>
+  <button type="button" class="game-cat" data-cat="duck" onclick="setGameCat('duck',this)">Duck Life</button>
+  <button type="button" class="game-cat" data-cat="stick" onclick="setGameCat('stick',this)">Stickman</button>
+  <button type="button" class="game-cat" data-cat="io" onclick="setGameCat('io',this)">.io</button>
+ </div>
+ <div class="games-meta">
+  <div class="games-count" id="games-count">Loading…</div>
  </div>
  <div class="games-grid" id="games-grid"></div>
  <div class="empty" id="games-empty">No games found.</div>
@@ -1110,6 +1318,43 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
 </section>
 
 <!-- SETTINGS -->
+
+<!-- LINKS -->
+<section class="page" id="links">
+ <div class="xylora-panel">
+  <h1 class="xylora-title">Xylora</h1>
+  <div class="xylora-list" id="links-grid"></div>
+ </div>
+</section>
+
+<!-- SOUNDBOARD -->
+<section class="page" id="soundboard">
+ <div class="page-heading"><h1>Soundboard</h1><p>Sounds from genizy/soundboard.</p></div>
+ <div class="sb-toolbar">
+  <input class="game-search" id="sb-search" placeholder="Search sounds..." oninput="renderSoundboard()">
+  <button type="button" class="filter-button" id="sb-overlap" onclick="sbToggleOverlap()">🔇 Overlap: OFF</button>
+  <button type="button" class="filter-button" onclick="sbStopAll()">⏹ Stop</button>
+ </div>
+ <div class="sb-count" id="sb-count">Loading sounds…</div>
+ <div class="sb-grid" id="sb-grid"></div>
+</section>
+
+<!-- CREDITS -->
+<section class="page" id="credits">
+ <div class="page-heading"><h1>Credits</h1><p>People and projects behind Zorun.</p></div>
+ <div class="credits-card">
+  <h2>Zorun</h2>
+  <p>Personal portal for games, tools, and hanging out.</p>
+  <div class="credit-line"><strong>Design / build</strong><span>Zorun</span></div>
+  <div class="credit-line"><strong>Game library assets</strong><span>Seraph (a456pur) — open game folders &amp; thumbnails</span></div>
+  <div class="credit-line"><strong>Music embeds</strong><span>Spotify</span></div>
+  <div class="credit-line"><strong>Fonts</strong><span>Outfit &amp; JetBrains Mono (Google Fonts)</span></div>
+  <div class="credit-line"><strong>Background photos</strong><span>Unsplash</span></div>
+  <div class="credit-line"><strong>Proxy</strong><span>Scramjet / self-hosted Render proxy</span></div>
+  <p class="credit-note">Zorun is not affiliated with Seraph, Spotify, or the original game publishers. Games are linked/embedded from third-party sources.</p>
+ </div>
+</section>
+
 <section class="page" id="settings">
  <div class="settings-layout">
   <aside class="settings-nav">
@@ -1210,7 +1455,17 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
       <button type="button" class="bg-swatch" data-bg="desert" data-label="desert" onclick="setBackground('desert')" style="background-image:url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=80')"></button>
      </div>
     </div>
+    
     <div class="settings-card">
+     <div class="settings-card-title">AI (Groq API key)</div>
+     <div class="settings-card-desc">Optional free key from console.groq.com — makes Zorun AI work without Puter.</div>
+     <div class="cloak-row">
+      <input id="groq-key" class="settings-input" type="password" placeholder="gsk_..." autocomplete="off">
+      <button class="settings-btn" onclick="saveGroqKey()">save</button>
+      <button class="settings-btn ghost" onclick="clearGroqKey()">clear</button>
+     </div>
+    </div>
+<div class="settings-card">
      <div class="settings-card-title">custom background</div>
      <div class="settings-card-desc">paste an image url to override the presets.</div>
      <div class="cloak-row">
@@ -1244,7 +1499,7 @@ main{margin-left:80px;padding:24px 30px 50px;min-height:100vh}
 
 <footer class="footer">
  <span>© 2026 Zorun.</span>
- <span class="footer-links"><a href="https://discord.com/" target="_blank" rel="noopener">Discord</a><span class="footer-sep">·</span><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a></span>
+ <span class="footer-links"><a href="https://discord.com/" target="_blank" rel="noopener">Discord</a><span class="footer-sep">·</span><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a><span class="footer-sep">·</span><a href="#" onclick="showPage('credits');return false;">Credits</a></span>
 </footer>
 </main>
 
@@ -1765,9 +2020,137 @@ let favorites=JSON.parse(storage.get("zorun-favorites")||"[]");
 let browserHistory=[];
 let browserIndex=-1;
 
+
+/* ========== LINKS ========== */
+const LINK_ITEMS=[
+ {name:"q85hmao8ds.cacicsv.com.ar",url:"http://q85hmao8ds.cacicsv.com.ar"},
+ {name:"vcq1ivn9ug.mindboggle.us",url:"http://vcq1ivn9ug.mindboggle.us"},
+ {name:"klk0b419ku.e1racecar.com",url:"http://klk0b419ku.e1racecar.com"}
+];
+function renderLinks(){
+ const g=document.getElementById("links-grid");
+ if(!g)return;
+ g.innerHTML=LINK_ITEMS.map(l=>`<a href="${l.url}" target="_blank" rel="noopener noreferrer">${l.name}</a>`).join("");
+}
+
+/* ========== SOUNDBOARD (genizy) ========== */
+const SB_CDN="https://cdn.jsdelivr.net/gh/genizy/soundboard@main/";
+const SB_CDN_FALLBACK="https://raw.githubusercontent.com/genizy/soundboard/main/";
+let sbSounds=null;
+let sbLoading=null;
+let sbOverlap=false;
+let sbAudios=[];
+
+async function sbLoadList(){
+ if(sbSounds)return sbSounds;
+ if(sbLoading)return sbLoading;
+ sbLoading=(async()=>{
+  const urls=[
+   "https://raw.githubusercontent.com/genizy/soundboard/main/sounds.js",
+   "https://cdn.jsdelivr.net/gh/genizy/soundboard@main/sounds.js"
+  ];
+  let txt="";
+  for(const u of urls){
+   try{
+    const r=await fetch(u,{cache:"force-cache"});
+    if(r.ok){txt=await r.text();break}
+   }catch(e){}
+  }
+  if(!txt){console.warn("soundboard load: fetch failed");sbSounds=[];return sbSounds}
+  try{
+   // Prefer robust field extraction (sounds.js has comments / export noise)
+   const re=/\{\s*"name"\s*:\s*"((?:\\.|[^"\\])*)"\s*,\s*"color"\s*:\s*"((?:\\.|[^"\\])*)"\s*,\s*"mp3"\s*:\s*"((?:\\.|[^"\\])*)"\s*\}/g;
+   const out=[];
+   let m;
+   while((m=re.exec(txt))){
+    out.push({name:m[1],color:m[2],mp3:m[3]});
+   }
+   if(out.length){sbSounds=out;return sbSounds}
+   // Fallback: slice first [ to last ]
+   const a=txt.indexOf("[", txt.indexOf("sounds"));
+   const b=txt.lastIndexOf("]");
+   if(a<0||b<=a)throw new Error("parse");
+   const arr=JSON.parse(txt.slice(a,b+1));
+   sbSounds=Array.isArray(arr)?arr:[];
+  }catch(e){
+   console.warn("soundboard load",e);
+   sbSounds=[];
+  }
+  return sbSounds;
+ })();
+ return sbLoading;
+}
+
+function sbToggleOverlap(){
+ sbOverlap=!sbOverlap;
+ const b=document.getElementById("sb-overlap");
+ if(b)b.textContent=sbOverlap?"🔊 Overlap: ON":"🔇 Overlap: OFF";
+}
+function sbStopAll(){
+ sbAudios.forEach(a=>{try{a.pause();a.currentTime=0}catch(e){}});
+ sbAudios=[];
+}
+function sbPlayPath(mp3, btn){
+ if(!mp3)return;
+ if(!sbOverlap)sbStopAll();
+ const rel=String(mp3).replace(/^\//,"");
+ const path=mp3.startsWith("http")?mp3:(SB_CDN+rel);
+ try{
+  const a=new Audio(path);
+  a.addEventListener("error",()=>{
+   if(!mp3.startsWith("http")){
+    const a2=new Audio(SB_CDN_FALLBACK+rel);
+    a2.play().catch(()=>{});
+    sbAudios.push(a2);
+   }
+  });
+  a.play().catch(()=>{});
+  sbAudios.push(a);
+  a.addEventListener("ended",()=>{sbAudios=sbAudios.filter(x=>x!==a)});
+  if(btn){
+   btn.classList.add("pressed");
+   setTimeout(()=>btn.classList.remove("pressed"),150);
+  }
+ }catch(e){}
+}
+async function renderSoundboard(){
+ const grid=document.getElementById("sb-grid");
+ const count=document.getElementById("sb-count");
+ if(!grid)return;
+ if(count)count.textContent="Loading sounds…";
+ const list=await sbLoadList();
+ const q=(document.getElementById("sb-search")?.value||"").toLowerCase().trim();
+ const filtered=list.filter(s=>!q||String(s.name||"").toLowerCase().includes(q));
+ if(count)count.textContent=filtered.length+" sound"+(filtered.length===1?"":"s")+(q?" matched":"");
+ grid.innerHTML=filtered.map((s,i)=>{
+  const name=String(s.name||"Sound").replace(/</g,"&lt;");
+  const color=String(s.color||"rgb(155,230,192)").replace(/"/g,"");
+  const mp3=String(s.mp3||"").replace(/\\/g,"\\\\").replace(/'/g,"\\'");
+  return `<button type="button" class="sb-pad" style="--sb-color:${color}" onclick="sbPlayPath('${mp3}',this.querySelector('.sb-btn'))">
+   <div class="sb-btn"></div>
+   <div class="sb-label">${name}</div>
+  </button>`;
+ }).join("")||`<div style="grid-column:1/-1;color:#8a9e92;padding:20px">No sounds found.</div>`;
+}
+
+
+
+
+
+function saveGroqKey(){
+ const v=(document.getElementById("groq-key")?.value||"").trim();
+ storage.set("zorun-groq-key",v);
+ alert(v?"Groq key saved.":"Key empty — cleared.");
+}
+function clearGroqKey(){
+ storage.set("zorun-groq-key","");
+ const el=document.getElementById("groq-key");
+ if(el)el.value="";
+}
 function showPage(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
+ const page=document.getElementById(id);
+ if(page)page.classList.add("active");
  document.querySelectorAll(".nav-button").forEach(b=>{
   b.classList.toggle("active",b.dataset.page===id);
  });
@@ -1775,6 +2158,9 @@ function showPage(id){
  window.scrollTo({top:0,behavior:"smooth"});
  if(id==="favorites")renderFavorites();
  if(id==="games")renderGames();
+ if(id==="links")renderLinks();
+ if(id==="soundboard")renderSoundboard();
+ if(id==="chat")renderChat();
 }
 document.querySelectorAll(".nav-button[data-page]").forEach(b=>{
  b.addEventListener("click",()=>showPage(b.dataset.page));
@@ -1783,27 +2169,74 @@ document.querySelectorAll(".nav-button[data-page]").forEach(b=>{
 function makeCard(game){
  const [name,emoji,description,url,icon]=game;
  const saved=favorites.includes(name);
- const safeName=name.replace(/'/g,"\\'");
+ const esc=s=>String(s||"").replace(/\\/g,"\\").replace(/'/g,"\\'").replace(/"/g,"&quot;");
+ const safeName=esc(name);
+ const safeUrl=esc(url);
+ const safeEmoji=esc(emoji);
  const iconHtml = icon
-  ? `<img src="${icon}" alt="${name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="emoji-fallback" style="display:none">${emoji}</span>`
-  : `<span class="emoji-fallback">${emoji}</span>`;
- return `<article class="game-card" onclick="openGame('${safeName}','${url}','${emoji}')" title="Play ${name}">
+  ? `<img src="${String(icon).replace(/"/g,"&quot;")}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="emoji-fallback" style="display:none">${safeEmoji}</span>`
+  : `<span class="emoji-fallback">${safeEmoji}</span>`;
+ return `<article class="game-card" onclick="openGame('${safeName}','${safeUrl}','${safeEmoji}')">
   <div class="game-image">${iconHtml}</div>
-  <button class="favorite ${saved?"saved":""}" aria-label="Toggle favorite" onclick="event.stopPropagation();toggleFavorite('${safeName}')">${saved?"♥":"♡"}</button>
-  <div class="game-info"><h3>${name}</h3></div>
+  <div class="game-info"><h3>${String(name||"").replace(/</g,"&lt;")}</h3></div>
+  <button class="fav-btn${saved?" on":""}" onclick="event.stopPropagation();toggleFavorite('${safeName}')" title="Favorite">${saved?"♥":"♡"}</button>
  </article>`;
 }
+
+
+const GAME_CATS={
+ all:()=>true,
+ favorites:(g)=>favorites.includes(g[0]),
+ popular:(g)=>/slope|2048|cookie|retro bowl|run 3|drive|shell shock|drift|snow rider|world.?s hardest|crossy|stack|vex 3|paper.?io|bloxd|1v1/i.test(g[0]),
+ mario:(g)=>/mario|luigi|yoshi|peach|wario/i.test(g[0]),
+ sonic:(g)=>/sonic|knuckles|tails/i.test(g[0]),
+ pokemon:(g)=>/pokemon|pokémon/i.test(g[0]),
+ vex:(g)=>/\bvex\b/i.test(g[0]),
+ papas:(g)=>/papa/i.test(g[0]),
+ run:(g)=>/\brun\b|slope|tunnel rush|stair race/i.test(g[0]),
+ duck:(g)=>/duck life/i.test(g[0]),
+ stick:(g)=>/stickman|stick war/i.test(g[0]),
+ io:(g)=>/\.io\b|io$|hole.?io|paper.?io|yohoho|territorial|state.?io|snowbattle/i.test(g[0]+" "+(g[3]||""))
+};
+let gameCat="all";
 function renderGames(){
- const q=document.getElementById("game-search").value.toLowerCase().trim();
- const list=games.filter(g=>(filter==="all"||favorites.includes(g[0]))&&g[0].toLowerCase().includes(q));
- document.getElementById("games-grid").innerHTML=list.map(makeCard).join("");
- document.getElementById("games-empty").style.display=list.length?"none":"block";
+ try{
+  const searchEl=document.getElementById("game-search");
+  const q=(searchEl&&searchEl.value?searchEl.value:"").toLowerCase().trim();
+  const catFn=(GAME_CATS&&GAME_CATS[gameCat])||(()=>true);
+  const list=(games||[]).filter(g=>{
+   if(!g||!g[0])return false;
+   try{if(!catFn(g))return false}catch(e){return false}
+   if(!q)return true;
+   const hay=(g[0]+" "+(g[2]||"")).toLowerCase();
+   return hay.includes(q);
+  });
+  const grid=document.getElementById("games-grid");
+  const empty=document.getElementById("games-empty");
+  if(grid){
+   try{grid.innerHTML=list.map(makeCard).join("")}
+   catch(err){console.warn(err);grid.innerHTML=""}
+  }
+  if(empty){
+   empty.style.display=list.length?"none":"block";
+   empty.textContent=q||gameCat!=="all"?"No games match.":"No games found.";
+  }
+  const count=document.getElementById("games-count");
+  if(count){
+   const total=(games||[]).length;
+   const label=gameCat==="all"&&!q?"All games":(gameCat==="favorites"?"Favorites":"Showing");
+   count.innerHTML=label+': <strong>'+list.length+'</strong> of <strong>'+total+'</strong>';
+  }
+ }catch(err){console.warn("renderGames",err)}
+}
+function setGameCat(value,button){
+ gameCat=value;
+ document.querySelectorAll(".game-cat").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ renderGames();
 }
 function setFilter(value,button){
- filter=value;
- document.querySelectorAll("[data-filter]").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- renderGames();
+ setGameCat(value,button);
 }
 function toggleFavorite(name){
  favorites=favorites.includes(name)?favorites.filter(x=>x!==name):[...favorites,name];
@@ -2019,11 +2452,13 @@ let browserSjApi=null;
 
 function showBrowserLoading(){
  const el=document.getElementById("browser-loading");
+ if(!el)return;
  el.classList.add("show");
  ["bl-step-1","bl-step-2","bl-step-3"].forEach(id=>{
-  const s=document.getElementById(id);s.classList.remove("done","active");
+  const s=document.getElementById(id);if(s){s.classList.remove("done","active")}
  });
- document.getElementById("browser-load-bar").style.width="8%";
+ const bar=document.getElementById("browser-load-bar");
+ if(bar)bar.style.width="8%";
 }
 function setBrowserLoadStep(n){
  const bar=document.getElementById("browser-load-bar");
@@ -2095,7 +2530,7 @@ async function browserGo(value,add=true){
  }
  setBrowserLoadStep(3);
  frame.src=url;
- setTimeout(hideBrowserLoading,600);;
+ setTimeout(hideBrowserLoading,600);
 }
 document.getElementById("browser-form").addEventListener("submit",e=>{
  e.preventDefault();browserGo(document.getElementById("browser-address").value);
@@ -2406,6 +2841,9 @@ function resetAllSettings(){
 }
 // Load saved settings
 (function loadSettings(){
+ const gk=document.getElementById("groq-key");
+ if(gk)gk.value=storage.get("zorun-groq-key")||"";
+
  const cloak=storage.get("zorun-cloak");
  if(cloak&&cloakPresets[cloak]){
   document.getElementById("cloak-preset").value=cloak;
@@ -2500,8 +2938,20 @@ async function aiSend(text){
  let reply="";
  try{
   const okOrigin=location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1";
-  if(!okOrigin){
-   reply="Open Zorun from your deployed site (https://…), not a local file. AI needs a real webpage origin.";
+  const groqKey=(storage.get("zorun-groq-key")||"").trim();
+  if(groqKey){
+   try{
+    const hist=(chat.messages||[]).slice(-8).map(m=>({role:m.role==="assistant"?"assistant":"user",content:m.content}));
+    const r=await fetch("https://api.groq.com/openai/v1/chat/completions",{
+     method:"POST",
+     headers:{"Content-Type":"application/json","Authorization":"Bearer "+groqKey},
+     body:JSON.stringify({model:"llama-3.3-70b-versatile",messages:[{role:"system",content:"You are Zorun AI, a helpful concise assistant."}].concat(hist)})
+    });
+    const j=await r.json();
+    reply=j.choices?.[0]?.message?.content||j.error?.message||"No response";
+   }catch(e){reply="Groq request failed. Check your API key."}
+  }else if(!okOrigin){
+   reply="Open Zorun from your https site, or add a free Groq API key in Settings → general for AI.";
   }else{
    if(!(window.puter&&puter.ai&&puter.ai.chat)){
     await new Promise((resolve,reject)=>{
@@ -2565,7 +3015,16 @@ function chatLoad(room){
 }
 function chatSave(room,msgs){
  storage.set("zorun-chat-"+room,JSON.stringify(msgs.slice(-200)));
+ try{ if(window.chatBC) chatBC.postMessage({room,msgs}); }catch(e){}
 }
+try{
+ window.chatBC=new BroadcastChannel("zorun-chat");
+ chatBC.onmessage=(ev)=>{
+  if(!ev.data||ev.data.room!==chatRoom)return;
+  storage.set("zorun-chat-"+ev.data.room,JSON.stringify(ev.data.msgs||[]));
+  renderChat();
+ };
+}catch(e){window.chatBC=null}
 function renderChat(){
  const name=chatUsername();
  document.getElementById("chat-my-name").textContent=name;
