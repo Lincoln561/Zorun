@@ -963,6 +963,19 @@ input,textarea,select{cursor:text}
  .footer{flex-direction:column;gap:12px}
 }
 
+
+body.font-cursive,body.font-cursive button,body.font-cursive input,body.font-cursive select,body.font-cursive textarea{
+ font-family:"Pacifico","Segoe Script","Comic Sans MS",cursive!important;
+}
+body.font-minecraft,body.font-minecraft button,body.font-minecraft input,body.font-minecraft select,body.font-minecraft textarea{
+ font-family:"Minecraft","Press Start 2P",monospace!important;
+ letter-spacing:0.02em;
+}
+body.font-custom,body.font-custom button,body.font-custom input,body.font-custom select,body.font-custom textarea{
+ font-family:var(--custom-font-family),system-ui,sans-serif!important;
+}
+.settings-btn.font-choice.active{border-color:var(--green)!important;color:var(--green)!important}
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1002,9 +1015,6 @@ input,textarea,select{cursor:text}
  </button>
  <button class="nav-button" data-page="browser" title="Browser" aria-label="Browser">
   <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
- </button>
- <button class="nav-button" data-page="favorites" title="Favorites" aria-label="Favorites">
-  <svg viewBox="0 0 24 24"><path d="M7 18c-2.5 0-4.5-1.8-4.5-4.2C2.5 10 5 7.5 8.5 6.5 9.8 4.8 11.2 4 12.5 4c1.8 0 3.2 1.4 3.8 3.2 2.8.6 4.7 2.8 4.7 5.4 0 2.8-2.3 5.4-5.5 5.4H7z"/></svg>
  </button>
  <button class="nav-button" data-page="music" title="Music" aria-label="Music">
   <svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
@@ -1455,16 +1465,6 @@ input,textarea,select{cursor:text}
       <button type="button" class="bg-swatch" data-bg="desert" data-label="desert" onclick="setBackground('desert')" style="background-image:url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=80')"></button>
      </div>
     </div>
-    
-    <div class="settings-card">
-     <div class="settings-card-title">AI (Groq API key)</div>
-     <div class="settings-card-desc">Optional free key from console.groq.com — makes Zorun AI work without Puter.</div>
-     <div class="cloak-row">
-      <input id="groq-key" class="settings-input" type="password" placeholder="gsk_..." autocomplete="off">
-      <button class="settings-btn" onclick="saveGroqKey()">save</button>
-      <button class="settings-btn ghost" onclick="clearGroqKey()">clear</button>
-     </div>
-    </div>
 <div class="settings-card">
      <div class="settings-card-title">custom background</div>
      <div class="settings-card-desc">paste an image url to override the presets.</div>
@@ -1478,6 +1478,21 @@ input,textarea,select{cursor:text}
    <!-- GENERAL -->
    <div class="settings-panel" id="panel-general">
     <h2>general</h2>
+
+    <div class="settings-card">
+     <div class="settings-card-title">font</div>
+     <div class="settings-card-desc">pick a site font. custom uses a Google Fonts CSS link.</div>
+     <div class="cloak-row" style="flex-wrap:wrap;gap:8px;margin-top:10px">
+      <button type="button" class="settings-btn font-choice" data-font="default" onclick="setSiteFont('default')">Default</button>
+      <button type="button" class="settings-btn font-choice" data-font="cursive" onclick="setSiteFont('cursive')">Cursive</button>
+      <button type="button" class="settings-btn font-choice" data-font="minecraft" onclick="setSiteFont('minecraft')">Minecraft</button>
+      <button type="button" class="settings-btn font-choice" data-font="custom" onclick="setSiteFont('custom')">Custom link</button>
+     </div>
+     <div class="cloak-row" style="margin-top:10px">
+      <input id="custom-font-link" class="settings-input" type="url" placeholder="https://fonts.googleapis.com/css2?family=..." style="flex:1">
+      <button class="settings-btn" onclick="saveCustomFontLink()">save link</button>
+     </div>
+    </div>
     <div class="settings-card row-between">
      <div>
       <div class="settings-card-title">clear favorites</div>
@@ -2137,16 +2152,63 @@ async function renderSoundboard(){
 
 
 
-function saveGroqKey(){
- const v=(document.getElementById("groq-key")?.value||"").trim();
- storage.set("zorun-groq-key",v);
- alert(v?"Groq key saved.":"Key empty — cleared.");
+
+function ensureFontLink(id, href){
+ let el=document.getElementById(id);
+ if(!href){if(el)el.remove();return}
+ if(!el){
+  el=document.createElement("link");
+  el.id=id;el.rel="stylesheet";
+  document.head.appendChild(el);
+ }
+ el.href=href;
 }
-function clearGroqKey(){
- storage.set("zorun-groq-key","");
- const el=document.getElementById("groq-key");
- if(el)el.value="";
+function setSiteFont(mode){
+ mode=mode||"default";
+ storage.set("zorun-font", mode);
+ document.body.classList.remove("font-cursive","font-minecraft","font-custom");
+ ensureFontLink("zorun-font-cursive", null);
+ ensureFontLink("zorun-font-minecraft", null);
+ // keep custom link element only for custom mode
+ if(mode==="cursive"){
+  ensureFontLink("zorun-font-cursive","https://fonts.googleapis.com/css2?family=Pacifico&display=swap");
+  document.body.classList.add("font-cursive");
+ }else if(mode==="minecraft"){
+  ensureFontLink("zorun-font-minecraft","https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+  document.body.classList.add("font-minecraft");
+ }else if(mode==="custom"){
+  const href=(storage.get("zorun-custom-font-link")||"").trim();
+  const family=(storage.get("zorun-custom-font-family")||"").trim()||"Outfit";
+  if(href)ensureFontLink("zorun-font-custom", href);
+  document.documentElement.style.setProperty("--custom-font-family", `"${family}"`);
+  document.body.classList.add("font-custom");
+ }else{
+  ensureFontLink("zorun-font-custom", null);
+ }
+ document.querySelectorAll(".font-choice").forEach(b=>{
+  b.classList.toggle("active", b.getAttribute("data-font")===mode);
+ });
 }
+function saveCustomFontLink(){
+ const href=(document.getElementById("custom-font-link")?.value||"").trim();
+ storage.set("zorun-custom-font-link", href);
+ // try extract family=Name from Google Fonts URL
+ let family="Custom Font";
+ try{
+  const u=new URL(href);
+  const fam=u.searchParams.get("family");
+  if(fam)family=decodeURIComponent(fam.split(":")[0].split("&")[0]).replace(/\+/g," ");
+ }catch(e){}
+ storage.set("zorun-custom-font-family", family);
+ setSiteFont("custom");
+ alert(href?"Custom font saved.":"Paste a Google Fonts CSS URL first.");
+}
+function loadSiteFont(){
+ const linkEl=document.getElementById("custom-font-link");
+ if(linkEl)linkEl.value=storage.get("zorun-custom-font-link")||"";
+ setSiteFont(storage.get("zorun-font")||"default");
+}
+
 function showPage(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  const page=document.getElementById(id);
@@ -2841,8 +2903,6 @@ function resetAllSettings(){
 }
 // Load saved settings
 (function loadSettings(){
- const gk=document.getElementById("groq-key");
- if(gk)gk.value=storage.get("zorun-groq-key")||"";
 
  const cloak=storage.get("zorun-cloak");
  if(cloak&&cloakPresets[cloak]){
