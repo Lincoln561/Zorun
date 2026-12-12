@@ -86,9 +86,23 @@ input,textarea,select{cursor:text}
 .weather-chip .w-temp{font-weight:700;color:#e8f6ee}
 .weather-chip .w-desc{color:#8a9e92;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bottom-dock{
- position:fixed;right:22px;bottom:18px;z-index:40;
- display:flex;align-items:center;gap:10px;
+ position:fixed;right:22px;left:auto;bottom:18px;z-index:40;
+ display:flex;flex-direction:column;align-items:flex-end;gap:10px;
 }
+.bottom-dock-row{display:flex;align-items:center;gap:10px}
+.bottom-footer{
+ display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;
+ padding:8px 12px;border-radius:14px;
+ background:rgba(9,14,12,.8);
+ border:1px solid rgba(255,255,255,.08);
+ font-size:11px;color:#8a9e92;
+}
+.bottom-footer a{color:var(--green);text-decoration:none}
+.bottom-footer a:hover{text-decoration:underline}
+.bottom-footer .footer-sep{margin:0 2px;color:#6d8276}
+/* hide page footer — moved under dock */
+.footer{display:none!important}
+
 .dock-chip{
  min-width:110px;
  border:1px solid var(--border);border-radius:16px;
@@ -100,7 +114,7 @@ input,textarea,select{cursor:text}
 .dock-chip .sub{font-size:10px;color:#8a9e92;margin-top:2px}
 @media(max-width:700px){
  .top-cluster{top:10px;right:10px;left:70px}
- .bottom-dock{right:10px;bottom:10px;flex-direction:column;align-items:stretch}
+ .bottom-dock{right:10px;left:auto;bottom:10px;align-items:flex-end}
 }
 
 .topbar{
@@ -994,15 +1008,21 @@ body.font-custom,body.font-custom button,body.font-custom input,body.font-custom
  </div>
 </div>
 <div class="bottom-dock">
- <div class="dock-chip">
-  <div class="lbl">LOCAL TIME</div>
-  <div class="val" id="clock">--:--</div>
-  <div class="sub" id="date">—</div>
+ <div class="bottom-dock-row">
+  <div class="dock-chip">
+   <div class="lbl">LOCAL TIME</div>
+   <div class="val" id="clock">--:--</div>
+   <div class="sub" id="date">—</div>
+  </div>
+  <div class="dock-chip">
+   <div class="lbl">BATTERY</div>
+   <div class="val" id="battery">--%</div>
+   <div class="sub" id="battery-status">—</div>
+  </div>
  </div>
- <div class="dock-chip">
-  <div class="lbl">BATTERY</div>
-  <div class="val" id="battery">--%</div>
-  <div class="sub" id="battery-status">—</div>
+ <div class="bottom-footer">
+  <span>© 2026 Zorun.</span>
+  <span class="footer-links"><a href="https://discord.com/" target="_blank" rel="noopener">Discord</a><span class="footer-sep">·</span><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a><span class="footer-sep">·</span><a href="#" onclick="showPage('credits');return false;">Credits</a></span>
  </div>
 </div>
 
@@ -1520,6 +1540,7 @@ body.font-custom,body.font-custom button,body.font-custom input,body.font-custom
 
 <script>
 const games=[
+ ["Soflo Games","🏍️","Soflo wheelie life and more","https://soflogames.com/","https://wsrv.nl/?url=https://soflogames.com/favicon.ico&w=200&h=200&fit=cover"],
  // Seraph library + thumbnails
  ["10 Minutestilldawn","🎮","HTML5 game","https://raw.githack.com/a456pur/seraph/main/games/10minutestilldawn/index.html","https://images.weserv.nl/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fa456pur%2Fseraph%2Fmain%2Fimages%2Fthumbnails%2F10minutestilldawn.jpg&w=400&h=400&fit=cover"],
  ["1 On 1 Soccer","🕹️","HTML5 game","https://raw.githack.com/a456pur/seraph/main/games/1on1soccer/index.html","https://images.weserv.nl/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fa456pur%2Fseraph%2Fmain%2Fimages%2Fthumbnails%2F1on1soccer.jpg&w=400&h=400&fit=cover"],
